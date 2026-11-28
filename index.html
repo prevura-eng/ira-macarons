@@ -287,19 +287,21 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .boxes .intro{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:44px}
 .boxes .intro p{color:var(--muted);max-width:32em}
 @media (max-width:760px){.boxes .intro{grid-template-columns:1fr}}
-.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.size{all:unset;box-sizing:border-box;cursor:pointer;padding:22px 22px 20px;border-radius:18px;border:1.5px solid var(--line);background:var(--paper);display:grid;gap:6px;transition:border-color .25s,transform .25s}
+.sizes{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+.size{all:unset;box-sizing:border-box;cursor:pointer;padding:16px 14px 14px;border-radius:16px;align-content:start;border:1.5px solid var(--line);background:var(--paper);display:grid;gap:6px;transition:border-color .25s,transform .25s}
 .size:hover{transform:translateY(-2px)}
 .size[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 4px var(--pink-soft)}
-.size b{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1}
+.size b{font-family:var(--f-display);font-weight:400;font-size:clamp(24px,2.4vw,32px);line-height:1}
 .size .p{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.size .s{font-size:13px;color:var(--muted)}
+.size b{white-space:nowrap}.size b small{font-size:.55em;margin-left:2px}
+.size .s{font-size:12px;color:var(--muted);line-height:1.25}
 .size:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
-@media (max-width:560px){.sizes{grid-template-columns:1fr}.size{grid-template-columns:auto 1fr auto;align-items:baseline;gap:12px}}
+@media (max-width:900px){.sizes{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:560px){.sizes{gap:8px}.size{padding:12px 8px 11px;gap:4px;text-align:center;justify-items:center}.size b{font-size:22px}.size .p{font-size:15px}.size .s{font-size:11px}}
 .builder{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,50px);margin-top:34px;align-items:start}
 @media (max-width:900px){.builder{grid-template-columns:1fr;gap:14px}.builder>div:last-child{display:contents}.builder #mode{order:1;margin:0}.builder .modehint{order:2;margin-block:0}.builder .picker{order:3}.builder>div:first-child{order:4}.builder .order{order:5;margin-top:0}.tray{max-width:420px;width:100%;margin-inline:auto}}
 .tray{background:var(--box);border-radius:22px;padding:clamp(14px,3vw,26px);box-shadow:inset 0 0 0 6px var(--box-lip)}
-.tray .grid{display:grid;gap:10px;grid-template-columns:repeat(var(--cols,3),1fr)}
+.tray .grid{display:grid;gap:10px;grid-template-columns:repeat(var(--cols,3),1fr);max-width:calc(var(--cols,3) * 120px);margin-inline:auto}
 .slot{aspect-ratio:1/1;border-radius:50%;background:var(--box-deep);box-shadow:inset 0 3px 8px rgba(0,0,0,.35);display:grid;place-items:center;min-width:0}
 .slot img{width:84%;filter:drop-shadow(0 5px 5px rgba(0,0,0,.3))}
 .tray .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;font-size:14px;color:#D9C6BA}
@@ -449,7 +451,7 @@ footer .copy{grid-column:1/-1;font-size:13px;color:#D9C6BA;border-top:1px solid 
       </div>
       <div class="facts">
         <div><b>8</b><span data-t="hero.f1"></span></div>
-        <div><b>6 · 12 · 24</b><span data-t="hero.f2"></span></div>
+        <div><b>1 – 12</b><span data-t="hero.f2"></span></div>
         <div><b data-t="hero.f3b"></b><span data-t="hero.f3"></span></div>
       </div>
     </div>
@@ -679,9 +681,10 @@ footer .copy{grid-column:1/-1;font-size:13px;color:#D9C6BA;border-top:1px solid 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Bakery","name":"Ira Macarons","description":"Handmade French macarons, made to order","servesCuisine":"French pastry","currenciesAccepted":"CAD","areaServed":"CA","telephone":"+1-936-285-9611","sameAs":["https://www.instagram.com/v.s.i.a.k.a/"],"address":{"@type":"PostalAddress","addressLocality":"L'Isle-Verte","addressRegion":"QC","addressCountry":"CA"},
 "makesOffer":[
-{"@type":"Offer","priceCurrency":"CAD","price":"17","itemOffered":{"@type":"Product","name":"Box of 6 macarons"}},
-{"@type":"Offer","priceCurrency":"CAD","price":"32","itemOffered":{"@type":"Product","name":"Box of 12 macarons"}},
-{"@type":"Offer","priceCurrency":"CAD","price":"60","itemOffered":{"@type":"Product","name":"Box of 24 macarons"}}]}
+{"@type":"Offer","priceCurrency":"CAD","price":"4","itemOffered":{"@type":"Product","name":"1 macaron"}},
+{"@type":"Offer","priceCurrency":"CAD","price":"10","itemOffered":{"@type":"Product","name":"Box of 3 macarons"}},
+{"@type":"Offer","priceCurrency":"CAD","price":"19","itemOffered":{"@type":"Product","name":"Box of 6 macarons"}},
+{"@type":"Offer","priceCurrency":"CAD","price":"32","itemOffered":{"@type":"Product","name":"Box of 12 macarons"}}]}
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
@@ -690,8 +693,9 @@ footer .copy{grid-column:1/-1;font-size:13px;color:#D9C6BA;border-top:1px solid 
 <script>
 (function(){
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const PIECE = 3;
-const SIZES = [{n:6,price:17,cols:3,key:"s6"},{n:12,price:32,cols:4,key:"s12"},{n:24,price:60,cols:6,key:"s24"}];
+const PIECE = 4;
+const SIZES = [{n:1,price:4,cols:1,key:""},{n:2,price:7,cols:2,key:""},{n:3,price:10,cols:3,key:"s3"},{n:5,price:16,cols:5,key:""},{n:6,price:19,cols:3,key:"s6"},{n:10,price:30,cols:5,key:""},{n:12,price:32,cols:4,key:"s12"}];
+const DEF = SIZES.find(x=>x.n===6), READY=[3,6,12];
 const FL = [
  {id:"pistachio",tint:"--c-pistachio",w:1200,h:782},
  {id:"lemon",tint:"--c-lemon",w:1100,h:680},
@@ -704,7 +708,7 @@ const FL = [
 ];
 const T = {
 en:{
- "gift.tap":"Tap to open","gift.packs":"Our boxes","gift.p1":"Three gift boxes with ribbons","gift.p2":"Gold box of twelve macarons with a pink ribbon","gift.p3":"Kraft box tied with a red ribbon","hero.tap":"Tap to shuffle","hero.shuffle":"Shuffle the flavours","gift.open":"Open the gift box","gift.inside":"Six macarons, one ribbon, your card","gift.build":"Build this box","gift.close":"Close the box","nav.cta":"Order","cart.from":(p)=>`Boxes from ${p}`,"nav.flavours":"Flavours","nav.atelier":"Atelier","nav.gift":"Gift box","nav.order":"Order","nav.faq":"FAQ",
+ "gift.tap":"Tap to open","gift.packs":"Our boxes","gift.p1":"Three gift boxes with ribbons","gift.p2":"Gold box of twelve macarons with a pink ribbon","gift.p3":"Kraft box tied with a red ribbon","hero.tap":"Tap to shuffle","hero.shuffle":"Shuffle the flavours","gift.open":"Open the gift box","gift.inside":"Six macarons, one ribbon, your card","gift.build":"Build this box","gift.close":"Close the box","nav.cta":"Order","cart.from":(p)=>`Macarons from ${p}`,"nav.flavours":"Flavours","nav.atelier":"Atelier","nav.gift":"Gift box","nav.order":"Order","nav.faq":"FAQ",
  "hero.eyebrow":"Handmade French macarons","hero.title":"Crisp shell. <span class=\"sheen\">Tender</span> heart.",
  "hero.lead":"A crackle of almond shell, then a soft, chewy centre and a thick layer of cream. Eight flavours, baked in small batches and packed fresh for you.",
  "hero.cta1":"Shop boxes","hero.cta2":"See the flavours","hero.f1":"signature flavours","hero.f2":"macarons per box","hero.f3b":"Made to order","hero.f3":"a fresh batch just for you",
@@ -715,22 +719,22 @@ en:{
 
  "fl.add":"Add one","fl.buy6":(p)=>`Box of 6 · ${p}`,
  "mode.mix":"Assorted","mode.one":"One flavour","mode.hint.mix":"Mix flavours however you like.","mode.hint.one":"Tap a flavour and the whole box is filled with it.",
- "pick.fill":(n)=>`All ${n}`,"pick.chosen":"In your box ✓","fl.added":(n)=>`${n} added`,
- "order.eyebrow":"Shop","order.title":"Order your box","order.lead":"Start with a box of your favourite flavour: one tap fills it. Prefer variety? Switch to Assorted, or pick a ready assortment below.",
+ "pick.fill":(n)=>n===1?"Choose":`All ${n}`,"pick.chosen":"In your box ✓","fl.added":(n)=>`${n} added`,
+ "order.eyebrow":"Shop","order.title":"Order your box","order.lead":"Choose how many, from 1 to 12, then tap your favourite flavour to fill the box. Prefer variety? Switch to Assorted, or pick a ready assortment below.",
  "err.pick":"Tap a flavour to fill your box first.",
  "at.eyebrow":"L’atelier","at.title":"Made by hand, batch by batch","at.lead":"Short clips from our kitchen: the shells, the cream, and what you find when you break one open.",
  "at.1s":"Inside","at.1":"Crisp outside, chewy inside","at.2s":"Filling","at.2":"Every shell filled by hand","at.3s":"Pistachio","at.3":"A generous swirl of pistachio cream","at.4s":"Fresh","at.4":"Baked in small batches","at.5s":"Boxed","at.5":"Every box filled by hand",
  "order.eyebrow2":"Assorted","order.title2":"Ready assortments","order.lead2":"Boxes with every flavour, chosen for you. Buy in one tap or adjust the mix.",
  "r.6":["Discovery","Six different flavours in one box. The easiest way to meet the collection."],
  "r.12":["Signature","All eight flavours, plus extra of the favourites. Our most loved box."],
- "r.24":["Celebration","Twenty-four macarons for a party, a shower or the office."],
+ "r.3":["Trio","Three flavours to taste. A small treat or a sweet little gift."],
  "r.tag":"Bestseller","r.buy":"Buy now","r.custom":"Customise",
- "cart.checkout":"Checkout","cart.box":(n)=>`Box of ${n}`,
+ "cart.checkout":"Checkout","cart.box":(n)=>n===1?"1 macaron":`Box of ${n}`,
  "co.title":"Checkout","co.pay":(p)=>`Pay ${p}`,
  "co.note":"Secure card and Apple Pay / Google Pay checkout (Stripe) connects here at launch. For now, send the order by text message or on Instagram.",
 
  "order.mix":"Even assortment","order.fill":(a,b)=>`${a} of ${b} placed`,"order.full":"The box is full. Remove a flavour or choose a larger box.",
- "s6":"a first taste","s12":"most popular","s24":"for a party or the office","pcs":"pcs",
+ "s3":"to taste","s6":"most popular","s12":"best value","pcs":"pcs","pc":"pc",
  "form.title":"Your details","form.name":"Name","form.contact":"E-mail or phone","form.date":"Date needed","form.way":"Pickup or delivery","form.pickup":"Pickup","form.delivery":"Delivery",
  "form.note":"Notes: delivery address, allergies","form.gift":"Gift card message (optional)","form.giftph":"Your words will appear here","form.total":"Total","form.tax":"taxes included","form.submit":"Send request",
  "err.box":(t,n)=>`Your box has ${t} of ${n}. Add ${n-t} more or tap “Even assortment”.`,"err.name":"Please add your name.","err.contact":"Please add an e-mail or phone so we can confirm.",
@@ -760,7 +764,7 @@ en:{
  "f.white":["White Chocolate","Chocolat blanc","Bright pink shells and a white chocolate cream. Light and creamy, and the colour makes any box.",["white chocolate","creamy","for gifting"]]
 },
 fr:{
- "gift.tap":"Touchez pour ouvrir","gift.packs":"Nos coffrets","gift.p1":"Trois coffrets cadeaux avec rubans","gift.p2":"Coffret doré de douze macarons, ruban rose","gift.p3":"Coffret kraft noué d’un ruban rouge","hero.tap":"Touchez pour mélanger","hero.shuffle":"Mélanger les saveurs","gift.open":"Ouvrir le coffret","gift.inside":"Six macarons, un ruban, votre carte","gift.build":"Composer ce coffret","gift.close":"Fermer le coffret","nav.cta":"Commander","cart.from":(p)=>`Coffrets dès ${p}`,"nav.flavours":"Saveurs","nav.atelier":"Atelier","nav.gift":"Coffret","nav.order":"Commander","nav.faq":"FAQ",
+ "gift.tap":"Touchez pour ouvrir","gift.packs":"Nos coffrets","gift.p1":"Trois coffrets cadeaux avec rubans","gift.p2":"Coffret doré de douze macarons, ruban rose","gift.p3":"Coffret kraft noué d’un ruban rouge","hero.tap":"Touchez pour mélanger","hero.shuffle":"Mélanger les saveurs","gift.open":"Ouvrir le coffret","gift.inside":"Six macarons, un ruban, votre carte","gift.build":"Composer ce coffret","gift.close":"Fermer le coffret","nav.cta":"Commander","cart.from":(p)=>`Macarons dès ${p}`,"nav.flavours":"Saveurs","nav.atelier":"Atelier","nav.gift":"Coffret","nav.order":"Commander","nav.faq":"FAQ",
  "hero.eyebrow":"Macarons français faits à la main","hero.title":"Coque croquante. Cœur <span class=\"sheen\">fondant</span>.",
  "hero.lead":"Le craquant de la coque aux amandes, puis un cœur moelleux et une généreuse couche de crème. Huit saveurs, en petites fournées, emballées fraîches pour vous.",
  "hero.cta1":"Voir les coffrets","hero.cta2":"Voir les saveurs","hero.f1":"saveurs signature","hero.f2":"macarons par coffret","hero.f3b":"Sur commande","hero.f3":"une fournée fraîche pour vous",
@@ -771,22 +775,22 @@ fr:{
 
  "fl.add":"Ajouter un","fl.buy6":(p)=>`Coffret de 6 · ${p}`,
  "mode.mix":"Assortiment","mode.one":"Une saveur","mode.hint.mix":"Mélangez les saveurs comme vous voulez.","mode.hint.one":"Touchez une saveur : tout le coffret en est rempli.",
- "pick.fill":(n)=>`Les ${n}`,"pick.chosen":"Dans le coffret ✓","fl.added":(n)=>`${n} ajouté(s)`,
- "order.eyebrow":"Boutique","order.title":"Commandez votre coffret","order.lead":"Commencez par un coffret de votre saveur préférée : une touche le remplit. Envie de variété ? Passez à l’assortiment, ou choisissez un coffret assorti plus bas.",
+ "pick.fill":(n)=>n===1?"Choisir":`Les ${n}`,"pick.chosen":"Dans le coffret ✓","fl.added":(n)=>`${n} ajouté(s)`,
+ "order.eyebrow":"Boutique","order.title":"Commandez votre coffret","order.lead":"Choisissez la quantité, de 1 à 12, puis touchez votre saveur préférée pour remplir le coffret. Envie de variété ? Passez à l’assortiment, ou choisissez un coffret assorti plus bas.",
  "err.pick":"Touchez d’abord une saveur pour remplir le coffret.",
  "at.eyebrow":"L’atelier","at.title":"Fait main, fournée après fournée","at.lead":"Quelques images de notre cuisine : les coques, la crème, et ce qu’on découvre en cassant un macaron.",
  "at.1s":"L’intérieur","at.1":"Croquant dehors, moelleux dedans","at.2s":"Garniture","at.2":"Chaque coque garnie à la main","at.3s":"Pistache","at.3":"Une généreuse crème pistache","at.4s":"Frais","at.4":"En petites fournées","at.5s":"Coffret","at.5":"Chaque coffret rempli à la main",
  "order.eyebrow2":"Assortiment","order.title2":"Coffrets assortis","order.lead2":"Toutes les saveurs, choisies pour vous. Achetez en une touche ou ajustez le mélange.",
  "r.6":["Découverte","Six saveurs différentes dans un coffret. La façon la plus simple de découvrir la collection."],
  "r.12":["Signature","Les huit saveurs, et un peu plus de vos préférées. Notre coffret le plus aimé."],
- "r.24":["Célébration","Vingt-quatre macarons pour une fête, un shower ou le bureau."],
+ "r.3":["Trio","Trois saveurs à goûter. Une petite douceur ou un joli cadeau."],
  "r.tag":"Le plus vendu","r.buy":"Acheter","r.custom":"Personnaliser",
- "cart.checkout":"Commander","cart.box":(n)=>`Coffret de ${n}`,
+ "cart.checkout":"Commander","cart.box":(n)=>n===1?"1 macaron":`Coffret de ${n}`,
  "co.title":"Commande","co.pay":(p)=>`Payer ${p}`,
  "co.note":"Le paiement sécurisé par carte, Apple Pay et Google Pay (Stripe) se branche ici au lancement. Pour l’instant, envoyez la commande par texto ou sur Instagram.",
 
  "order.mix":"Assortiment égal","order.fill":(a,b)=>`${a} sur ${b} placés`,"order.full":"Le coffret est plein. Retirez une saveur ou choisissez un coffret plus grand.",
- "s6":"pour goûter","s12":"le plus demandé","s24":"pour une fête ou le bureau","pcs":"pièces",
+ "s3":"pour goûter","s6":"le plus demandé","s12":"meilleur prix","pcs":"pcs","pc":"pc",
  "form.title":"Vos coordonnées","form.name":"Nom","form.contact":"Courriel ou téléphone","form.date":"Date souhaitée","form.way":"Ramassage ou livraison","form.pickup":"Ramassage","form.delivery":"Livraison",
  "form.note":"Notes : adresse de livraison, allergies","form.gift":"Message de la carte (facultatif)","form.giftph":"Vos mots apparaîtront ici","form.total":"Total","form.tax":"taxes incluses","form.submit":"Envoyer la demande",
  "err.box":(t,n)=>`Votre coffret contient ${t} sur ${n}. Ajoutez-en ${n-t} ou touchez « Assortiment égal ».`,"err.name":"Veuillez indiquer votre nom.","err.contact":"Veuillez indiquer un courriel ou un téléphone pour la confirmation.",
@@ -838,7 +842,7 @@ function renderFlavours(){
       <p class="desc">${desc}</p>
       <p class="ingr">${notes.length>1?notes.slice(0,-1).join(", ")+" & "+notes[notes.length-1]:notes[0]}</p>
       <div class="row"><span class="price">${money(PIECE)}<small>${t("fl.each")}</small></span>
-      <button class="add" type="button" data-buy6="${f.id}">${t("fl.buy6")(money(SIZES[0].price))}</button>
+      <button class="add" type="button" data-buy6="${f.id}">${t("fl.buy6")(money(DEF.price))}</button>
       <button class="buy6" type="button" data-add="${f.id}">${t("fl.add")}</button>
       <button class="link peek" type="button" aria-pressed="false">${t("fl.inside")}</button></div>
     </div>
@@ -869,14 +873,14 @@ function renderStatic(){
 }
 
 /* ---- конструктор ---- */
-let size = SIZES[0]; let mode="one";
+let size = DEF; let mode="one";
 const counts = Object.fromEntries(FL.map(f=>[f.id,0])); counts.pistachio=6;
 const sizesEl=document.getElementById("sizes"), tray=document.getElementById("tray"), picker=document.getElementById("picker");
 const total=()=>Object.values(counts).reduce((a,b)=>a+b,0);
 function mix(){ FL.forEach(f=>counts[f.id]=0); for(let i=0;i<size.n;i++) counts[FL[i%FL.length].id]++; }
 function renderBuilder(animIdx){
   sizesEl.setAttribute("aria-label", t("order.title"));
-  sizesEl.innerHTML = SIZES.map((s,i)=>`<button class="size" type="button" data-i="${i}" aria-pressed="${s===size}"><b>${s.n} ${t("pcs")}</b><span class="p">${money(s.price)}</span><span class="s">${t(s.key)}</span></button>`).join("");
+  sizesEl.innerHTML = SIZES.map((s,i)=>`<button class="size" type="button" data-i="${i}" aria-pressed="${s===size}"><b>${s.n}<small> ${s.n===1?t("pc"):t("pcs")}</small></b><span class="p">${money(s.price)}</span>${s.key?`<span class="s">${t(s.key)}</span>`:""}</button>`).join("");
   document.querySelectorAll("#mode button").forEach(b=>{ b.textContent=t("mode."+b.dataset.mode); b.setAttribute("aria-pressed",b.dataset.mode===mode); });
   document.getElementById("modeHint").textContent=t("mode.hint."+mode);
   picker.innerHTML = FL.map(f=>{ const [name,sub]=t("f."+f.id); const on=mode==="one"&&counts[f.id]===size.n; return `<div class="pick${on?" chosen":""}" data-id="${f.id}">
@@ -987,10 +991,10 @@ document.getElementById("copy").addEventListener("click",()=>{
 });
 
 /* ---- готові коробки ---- */
-const PRESET={6:["pistachio","lemon","caramel","white","biscoff","hazelnut"],12:null,24:null};
+const PRESET={3:["pistachio","white","caramel"],6:["pistachio","lemon","caramel","white","biscoff","hazelnut"],12:null};
 function renderReady(){
-  document.getElementById("ready").innerHTML=SIZES.map((sz,i)=>{ const [name,desc]=t("r."+sz.n);
-    const show=["pistachio","lemon","white","biscoff","caramel","hazelnut"];
+  document.getElementById("ready").innerHTML=READY.map(n=>SIZES.find(x=>x.n===n)).map(sz=>{ const i=SIZES.indexOf(sz); const [name,desc]=t("r."+sz.n);
+    const show=PRESET[sz.n]||["pistachio","lemon","white","biscoff","caramel","hazelnut"];
     return `<article class="rcard">${sz.n===12?`<span class="tag">${t("r.tag")}</span>`:""}
       <div class="mini-row">${show.map(id=>`<img src="img/${id}-s.webp" alt="" loading="lazy">`).join("")}</div>
       <h3>${name} · ${sz.n}</h3><p>${desc}</p>
@@ -1002,14 +1006,14 @@ function renderReady(){
 document.getElementById("ready").addEventListener("click",e=>{
   const b=e.target.closest("[data-buy],[data-custom]"); if(!b) return;
   const i=+(b.dataset.buy ?? b.dataset.custom); size=SIZES[i]; mode="mix"; mix();
-  if(size.n===6){ FL.forEach(f=>counts[f.id]=0); PRESET[6].forEach(id=>counts[id]++); }
+  if(PRESET[size.n]){ FL.forEach(f=>counts[f.id]=0); PRESET[size.n].forEach(id=>counts[id]++); }
   renderBuilder(); touched=true; updateCart();
   if(b.dataset.buy!==undefined) openCheckout(); else document.getElementById("sizes").scrollIntoView({behavior:"smooth",block:"start"});
 });
 /* ---- додати зі смаку ---- */
 document.getElementById("flavourList").addEventListener("click",e=>{
   const b6=e.target.closest("[data-buy6]");
-  if(b6){ size=SIZES[0]; mode="one"; FL.forEach(f=>counts[f.id]=0); counts[b6.dataset.buy6]=6; renderBuilder(); touched=true; updateCart(); openCheckout(); return; }
+  if(b6){ size=DEF; mode="one"; FL.forEach(f=>counts[f.id]=0); counts[b6.dataset.buy6]=6; renderBuilder(); touched=true; updateCart(); openCheckout(); return; }
   const b=e.target.closest("[data-add]"); if(!b) return;
   if(total()>=size.n){ const bigger=SIZES.find(x=>x.n>size.n); if(bigger){ size=bigger; sizesEl.querySelectorAll(".size").forEach(x=>x.setAttribute("aria-pressed",SIZES[+x.dataset.i]===size)); } else return; }
   counts[b.dataset.add]++; touched=true; renderTray(); updateCart();
