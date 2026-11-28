@@ -1,0 +1,1173 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ira Macarons</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Handmade French macarons, made to order. Macarons français faits à la main, sur commande.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: тепла кондитерська вітрина — вершковий фон, малиновий акцент, фісташкова коробка; макарони підсвічені теплим світлом. */
+:root{
+  --ground:#F7F0E8; --paper:#FCF8F3; --ink:#2E1D19; --muted:#6B554C; --line:#E7D9CD;
+  --btn:#9E2F4D; --btn-ink:#FFFFFF; --pink:#9E2F4D; --pink-soft:#F2E2DF;
+  --sheen:linear-gradient(105deg,#7E2340 0%,#A8405F 25%,#8E2B48 45%,#C27D90 52%,#8E2B48 60%,#A8405F 80%,#7E2340 100%);
+  --box:#4B2F29; --box-deep:#2E1D19; --box-lip:#6B463C; --ribbon:#E2AFB9; --ribbon-deep:#B9707F;
+  --c-pistachio:#E9EADB; --c-caramel:#F3E5D4; --c-oreo:#EAE2DC; --c-milk:#E5E6EC; --c-white:#F3E1E2;
+  --sh:70,40,30; --glow:#F1DCCB;
+  --f-display:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif;
+  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --ground:#2A1914; --paper:#37231C; --ink:#FBEFE6; --muted:#CFB4A6; --line:#4C3229;
+  --btn:#F49AB8; --btn-ink:#2A1914; --pink:#F49AB8; --pink-soft:#4A2A2E;
+  --sheen:linear-gradient(105deg,#F49AB8 0%,#FFE1EC 22%,#F7B3CA 40%,#FFFFFF 50%,#EE8FB0 62%,#FFD3E2 80%,#E07FA2 100%);
+  --box:#4B2F29; --box-deep:#2E1D19; --box-lip:#6B463C; --ribbon:#E2AFB9; --ribbon-deep:#B9707F;
+  --c-pistachio:#2C2B1B; --c-caramel:#3A2619; --c-oreo:#2E201C; --c-milk:#28243A; --c-white:#3D1F28;
+  --sh:0,0,0; --glow:#6A3A28;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#2A1914; --paper:#37231C; --ink:#FBEFE6; --muted:#CFB4A6; --line:#4C3229;
+  --btn:#F49AB8; --btn-ink:#2A1914; --pink:#F49AB8; --pink-soft:#4A2A2E;
+  --sheen:linear-gradient(105deg,#F49AB8 0%,#FFE1EC 22%,#F7B3CA 40%,#FFFFFF 50%,#EE8FB0 62%,#FFD3E2 80%,#E07FA2 100%);
+  --box:#4B2F29; --box-deep:#2E1D19; --box-lip:#6B463C; --ribbon:#E2AFB9; --ribbon-deep:#B9707F;
+  --c-pistachio:#2C2B1B; --c-caramel:#3A2619; --c-oreo:#2E201C; --c-milk:#28243A; --c-white:#3D1F28;
+  --sh:0,0,0; --glow:#6A3A28;
+  color-scheme:dark}
+/* варіанти палітри для вибору (перемикач унизу сторінки) */
+:root[data-palette="framboise"]{
+  --ground:#F7F0E8; --paper:#FCF8F3; --ink:#2E1D19; --muted:#6B554C; --line:#E7D9CD;
+  --btn:#9E2F4D; --btn-ink:#FFFFFF; --pink:#9E2F4D; --pink-soft:#F2E2DF;
+  --sheen:linear-gradient(105deg,#7E2340 0%,#A8405F 25%,#8E2B48 45%,#C27D90 52%,#8E2B48 60%,#A8405F 80%,#7E2340 100%);
+  --box:#4B2F29; --box-deep:#2E1D19; --box-lip:#6B463C; --ribbon:#E2AFB9; --ribbon-deep:#B9707F;
+  --c-pistachio:#E9EADB; --c-caramel:#F3E5D4; --c-oreo:#EAE2DC; --c-milk:#E5E6EC; --c-white:#F3E1E2;
+  --sh:70,40,30; --glow:#F1DCCB;
+  color-scheme:light}
+:root[data-palette="chocolat"]{
+  --ground:#2A1914; --paper:#37231C; --ink:#FBEFE6; --muted:#CFB4A6; --line:#4C3229;
+  --btn:#F49AB8; --btn-ink:#2A1914; --pink:#F49AB8; --pink-soft:#4A2A2E;
+  --sheen:linear-gradient(105deg,#F49AB8 0%,#FFE1EC 22%,#F7B3CA 40%,#FFFFFF 50%,#EE8FB0 62%,#FFD3E2 80%,#E07FA2 100%);
+  --box:#4B2F29; --box-deep:#2E1D19; --box-lip:#6B463C; --ribbon:#E2AFB9; --ribbon-deep:#B9707F;
+  --c-pistachio:#2C2B1B; --c-caramel:#3A2619; --c-oreo:#2E201C; --c-milk:#28243A; --c-white:#3D1F28;
+  --sh:0,0,0; --glow:#6A3A28;
+  color-scheme:dark}
+:root[data-palette="rose"]{
+  --ground:#FCF3F6; --paper:#FFFFFF; --ink:#163A2E; --muted:#5D6E66; --line:#EED9E2;
+  --btn:#1F5A44; --btn-ink:#FFFFFF; --pink:#E58AB0; --pink-soft:#F9DDE8;
+  --sheen:linear-gradient(105deg,#C2457A 0%,#E58AB0 22%,#B83D70 40%,#F2A7C3 50%,#C94F82 62%,#E995B8 80%,#AE3567 100%);
+  --box:#1F5A44; --box-deep:#123D2E; --box-lip:#2C7458; --ribbon:#F2A7C3; --ribbon-deep:#D9789F;
+  --c-pistachio:#EAF1DC; --c-caramel:#FBEDE0; --c-oreo:#ECE9F0; --c-milk:#E4EBF8; --c-white:#FCE1EC;
+  --sh:22,40,32; --glow:#FFE6F0;
+  color-scheme:light}
+
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+
+*{box-sizing:border-box}
+html,body{overflow-x:clip}
+body{background:var(--ground);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--ground)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;font-variation-settings:"opsz" 30;text-wrap:balance;margin:0;line-height:1.1;padding-bottom:.04em}
+.mark,.ticker .row,.flavour .sub,.flavour .price,.rcard .buy b,.size b,.total b,.occ .card b,footer .big,.hero .facts b,.giftcard p{font-variation-settings:"opsz" 30}
+h2{font-size:clamp(36px,5.6vw,68px)}
+p{margin:0}
+.sheen{padding-right:.06em;background:var(--sheen);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out infinite;font-style:italic}
+@keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:16px 28px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font:600 15px/1 var(--f-body);text-decoration:none;border:0;cursor:pointer;overflow:hidden;transition:transform .25s ease}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover::after{transform:translateX(120%)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.pink{background:var(--ribbon);color:var(--ink)}
+
+/* шапка */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--ground) 84%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:14px}
+.top nav{display:flex;gap:24px;font-size:14px;font-weight:500}
+.top nav a{text-decoration:none;opacity:.8}
+.top nav a:hover{opacity:1}
+.top .right{display:flex;align-items:center;gap:16px}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--paper)}
+.lang button{border:0;background:none;color:var(--muted);font:600 12px/1 var(--f-body);letter-spacing:.08em;padding:7px 10px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+.mark{font-family:var(--f-display);font-size:21px;text-decoration:none;white-space:nowrap}
+.hbtn{padding:11px 18px;font-size:14px}
+@media (max-width:420px){.mark{font-size:18px}.hbtn{padding:10px 14px;font-size:13px}.top .right{gap:10px}}
+@media (max-width:760px){.top nav{display:none}}
+
+/* перший екран */
+.hero{position:relative;overflow:clip;padding-block:clamp(36px,7vw,96px) clamp(40px,6vw,84px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,4vw,60px);align-items:center}
+.hero h1{font-size:clamp(50px,8vw,116px);letter-spacing:-.015em}
+.hero .lead{max-width:30em;margin-top:24px;font-size:clamp(16px,1.5vw,19px);color:var(--muted)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.hero .facts{display:flex;flex-wrap:wrap;gap:22px 36px;margin-top:42px;padding-top:22px;border-top:1px solid var(--line)}
+.hero .facts b{display:block;font-family:var(--f-display);font-weight:400;font-size:28px;line-height:1.1}
+.hero .facts span{font-size:13px;color:var(--muted)}
+.tower{position:relative;aspect-ratio:1/1.12;max-width:560px;width:100%;justify-self:center}
+.tower::before{content:"";position:absolute;left:12%;right:12%;bottom:-2%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--sh),.25),transparent);filter:blur(4px)}
+.tower img{position:absolute;left:50%;translate:-50% 0;filter:drop-shadow(0 14px 14px rgba(var(--sh),.20)) drop-shadow(0 3px 3px rgba(var(--sh),.16));will-change:transform}
+.tower img:nth-child(1){top:0;width:54%;z-index:1}
+.tower img:nth-child(2){top:14%;width:58%;z-index:2}
+.tower img:nth-child(3){top:28%;width:62%;z-index:3}
+.tower img:nth-child(4){top:42%;width:66%;z-index:4}
+.tower img:nth-child(5){top:56%;width:70%;z-index:5}
+.tower::after{content:"";position:absolute;inset:-6% -10%;z-index:-1;background:radial-gradient(closest-side,var(--glow),transparent 72%);opacity:.9}
+.tower{isolation:isolate}
+canvas.sparkle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.tower{max-width:340px;order:-1}}
+
+.ticker{overflow:hidden;border-block:1px solid var(--line);padding-block:16px;background:var(--paper)}
+.ticker .row{display:flex;width:max-content;font-family:var(--f-display);font-style:italic;font-size:clamp(22px,3vw,34px);white-space:nowrap;animation:run 40s linear infinite}
+.ticker .row span{display:inline-flex;align-items:center;gap:44px;padding-right:44px}
+.ticker .row span::after{content:"";width:11px;height:11px;transform:rotate(45deg);background:var(--sheen);background-size:200% 200%}
+@keyframes run{to{transform:translateX(-50%)}}
+
+/* смаки */
+.sec-head{padding-block:clamp(70px,10vw,130px) 10px}
+.sec-head .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end}
+.sec-head p{color:var(--muted);max-width:32em}
+@media (max-width:760px){.sec-head .wrap{grid-template-columns:1fr}}
+.flavour{padding-block:clamp(50px,8vw,110px)}
+.flavour .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.flavour:nth-child(even) .wrap{grid-template-columns:1fr 1.15fr}
+.flavour:nth-child(even) .stage{order:2}
+@media (max-width:820px){.flavour .wrap,.flavour:nth-child(even) .wrap{grid-template-columns:1fr}.flavour:nth-child(even) .stage{order:0}}
+.stage{position:relative;aspect-ratio:1/1;display:grid;place-items:center;perspective:900px}
+.stage .disc{position:absolute;inset:8%;border-radius:50%;background:radial-gradient(circle at 50% 40%,var(--paper) 0%,var(--sw) 78%);opacity:1}
+.stage .disc::after{content:"";position:absolute;inset:-1px;border-radius:50%;padding:1.5px;background:var(--sheen);background-size:200% 200%;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.8}
+.stage .floor{position:absolute;left:22%;right:22%;top:66%;height:8%;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--sh),.30),transparent);filter:blur(3px)}
+.stage .whole{position:relative;width:80%;filter:drop-shadow(0 18px 16px rgba(var(--sh),.20)) drop-shadow(0 4px 4px rgba(var(--sh),.14));transform-style:preserve-3d;transition:opacity .5s ease,transform .5s ease}
+.stage .cut{position:absolute;inset:9%;border-radius:50%;overflow:hidden;opacity:0;transform:scale(.92);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.stage .cut img{width:100%;height:100%;object-fit:cover}
+.stage.open .cut{opacity:1;transform:scale(1)}
+.stage.open .whole,.stage.open .floor{opacity:0}
+.flavour .num{font-size:13px;letter-spacing:.14em;color:var(--muted);font-weight:600}
+.flavour h3{font-size:clamp(42px,6vw,80px);margin-top:10px}
+.flavour .sub{font-family:var(--f-display);font-style:italic;color:var(--muted);font-size:clamp(18px,2vw,22px);margin-top:8px}
+.flavour .desc{margin-top:22px;max-width:28em;font-size:17px}
+.flavour .ingr{margin-top:14px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--pink)}
+.flavour .notes span{font-size:13px;padding:7px 13px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.flavour .row{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px}
+.flavour .price{font-family:var(--f-display);font-size:30px}
+.flavour .price small{font-family:var(--f-body);font-size:13px;color:var(--muted);margin-left:6px}
+.link{font:600 14px/1 var(--f-body);background:none;border:0;color:var(--ink);cursor:pointer;padding:10px 0;border-bottom:1.5px solid var(--pink)}
+
+
+/* готові коробки */
+.ready{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:56px}
+.rcard{position:relative;border-radius:22px;background:var(--paper);border:1px solid var(--line);padding:22px;display:grid;gap:14px;align-content:start;overflow:hidden}
+.rcard .mini-row{position:relative;height:104px;border-radius:14px;background:var(--box);box-shadow:inset 0 0 0 5px var(--box-lip);display:flex;align-items:center;justify-content:center;gap:2%;padding:0 6%;overflow:hidden}
+.rcard .mini-row img{width:15%;filter:drop-shadow(0 5px 5px rgba(0,0,0,.3));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.rcard:hover .mini-row img{transform:translateY(-6px)}
+.rcard:hover .mini-row img:nth-child(even){transform:translateY(-10px)}
+.rcard .tag{position:absolute;top:14px;right:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;background:var(--pink-soft);color:var(--ink);padding:6px 10px;border-radius:999px;z-index:2}
+.rcard h3{font-size:30px}
+.rcard p{color:var(--muted);font-size:14.5px}
+.rcard .buy{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.rcard .buy b{font-family:var(--f-display);font-weight:400;font-size:32px;font-variant-numeric:tabular-nums}
+.rcard .acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn.sm{padding:12px 18px;font-size:14px}
+@media (max-width:900px){.ready{grid-template-columns:1fr}}
+.add{font:600 14px/1 var(--f-body);border:0;border-radius:999px;padding:12px 18px;background:var(--btn);color:var(--btn-ink);cursor:pointer}
+/* кошик */
+.cartbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));translate:-50% 0;z-index:70;display:flex;align-items:center;gap:14px;padding:8px 8px 8px 18px;border-radius:999px;background:var(--ink);color:var(--ground);box-shadow:0 18px 40px -12px rgba(var(--sh),.45);transition:transform .45s cubic-bezier(.2,.7,.2,1),opacity .3s;max-width:calc(100% - 32px)}
+.cartbar.off{transform:translateY(140%);opacity:0;pointer-events:none}
+.cartbar .ct{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.cartbar .ct b{font-family:var(--f-display);font-weight:400;font-size:20px;margin-left:6px}
+.cartbar .btn{white-space:nowrap;flex:none;padding:12px 20px;background:var(--btn);color:var(--btn-ink)}
+.cartbar .dots{display:flex}
+.cartbar .dots img{width:30px;margin-left:-8px}
+.cartbar .dots img:first-child{margin-left:0}
+@media (max-width:480px){.cartbar .dots{display:none}}
+/* оформлення */
+.sheet{position:fixed;inset:0;z-index:85;display:flex;justify-content:flex-end;background:rgba(var(--sh),.35);backdrop-filter:blur(4px)}
+.sheet[hidden]{display:none}
+.sheet .panel{width:min(480px,100%);height:100%;overflow:auto;background:var(--ground);color:var(--ink);padding:calc(22px + env(safe-area-inset-top,0px)) max(20px, env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) 22px;display:grid;gap:16px;align-content:start}
+.sheet .head{display:flex;justify-content:space-between;align-items:center}
+.sheet h3{font-size:34px}
+.sheet .lines{display:grid;gap:8px;padding:16px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
+.sheet .line{display:flex;align-items:center;gap:12px;font-size:15px}
+.sheet .line img{width:44px}
+.sheet .line span{flex:1;min-width:0}
+.sheet .line b{font-variant-numeric:tabular-nums}
+.sheet label{font-size:13px;color:var(--muted);display:grid;gap:6px}
+.sheet input,.sheet textarea,.sheet select{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.sheet textarea{min-height:70px;resize:vertical}
+.sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:420px){.sheet .two{grid-template-columns:1fr}}
+.paybtn{width:100%;justify-content:center;font-size:16px;padding:18px}
+.payicons{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.payicons span{border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--paper)}
+.x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:18px;cursor:pointer}
+/* вибір палітри (для власника) */
+.palette{position:fixed;left:max(14px, env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:75;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:999px;background:var(--paper);border:1px solid var(--line);box-shadow:0 10px 30px -12px rgba(var(--sh),.4);font-size:12px}
+.palette span{padding:0 6px;color:var(--muted);font-weight:600}
+.palette button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
+.palette button[aria-pressed="true"]{border-color:var(--ink)}
+.palette .p1{background:conic-gradient(#FFF6EF 0 33%,#C42E5C 0 66%,#3E6B35 0)}
+.palette .p2{background:conic-gradient(#2A1914 0 33%,#F49AB8 0 66%,#5C8C48 0)}
+.palette .p3{background:conic-gradient(#FCF3F6 0 33%,#E58AB0 0 66%,#1F5A44 0)}
+@media (max-width:700px){.palette{bottom:auto;top:calc(70px + env(safe-area-inset-top,0px))}.palette span{display:none}}
+
+.mode{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:var(--paper);border:1px solid var(--line);margin-bottom:10px}
+.mode button{border:0;background:none;color:var(--muted);font:600 14px/1 var(--f-body);padding:13px 10px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
+.mode button[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink)}
+.modehint{font-size:13.5px;color:var(--muted);margin:0 4px 12px}
+.pick .fillbtn{font:600 13px/1 var(--f-body);border:1.5px solid var(--line);background:var(--ground);color:var(--ink);border-radius:999px;padding:10px 14px;cursor:pointer;white-space:nowrap}
+.pick .fillbtn[aria-pressed="true"]{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.pick.chosen{border-color:var(--btn);box-shadow:0 0 0 3px var(--pink-soft)}
+.buy6{font:600 14px/1 var(--f-body);border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:11px 16px;cursor:pointer}
+.bits{position:absolute;inset:0;z-index:2;pointer-events:none}
+.bits svg{position:absolute;overflow:visible;filter:drop-shadow(0 6px 6px rgba(var(--sh),.18))}
+.bits svg.far{filter:blur(2px) drop-shadow(0 4px 4px rgba(var(--sh),.12));opacity:.85}
+.stage .whole{z-index:1}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.045;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.giftcard{position:relative;border-radius:14px;padding:18px 18px 16px;background:linear-gradient(160deg,#FFFDF8,#FBEFE4);color:#3A221D;border:1px solid var(--line);box-shadow:0 14px 30px -18px rgba(var(--sh),.5);min-height:96px;display:grid;gap:6px;rotate:-1.2deg}
+.giftcard::before{content:"";position:absolute;top:-1px;right:22px;width:26px;height:40px;background:linear-gradient(90deg,#D45E88,#F3A0BC 50%,#D45E88);clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%)}
+.giftcard small{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#9A7F74;font-weight:600}
+.giftcard p{font-family:var(--f-display);font-style:italic;font-size:20px;line-height:1.3;white-space:pre-wrap;word-break:break-word}
+.giftcard p.empty{color:#B9A39A}
+/* подарункова коробка */
+.gift{position:relative;background:var(--box-deep);color:#F7EDE5;overflow:clip}
+.gift .wrap{padding-block:clamp(70px,9vw,120px);display:grid;gap:clamp(30px,5vw,60px)}
+.gift .eyebrow{color:#D9C6BA}
+.gift h2{color:#F7EDE5}
+.gift .intro{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end}
+.gift .intro p{color:#D9C6BA;max-width:32em}
+@media (max-width:760px){.gift .intro{grid-template-columns:1fr}}
+.scene{position:relative;width:min(980px,100%);margin:0 auto;aspect-ratio:3.2/1}
+.scene .back{position:absolute;left:2%;right:2%;bottom:4%;height:30%;background:linear-gradient(var(--box-lip),var(--box));border-radius:10px 10px 6px 6px}
+.scene .row{position:absolute;left:4.5%;right:4.5%;bottom:7%;display:flex;align-items:flex-end;justify-content:space-between}
+.scene .row img{width:15.2%;filter:drop-shadow(0 8px 8px rgba(0,0,0,.3))}
+.scene .front{position:absolute;left:0;right:0;bottom:0;height:19%;background:linear-gradient(180deg,var(--box-lip),var(--box) 40%,var(--box-deep));border-radius:8px;box-shadow:0 30px 40px -20px rgba(0,0,0,.5);display:grid;place-items:center}
+.scene .front span{font-family:var(--f-display);font-style:italic;font-size:clamp(14px,2.2vw,26px);background:linear-gradient(105deg,#E58AB0,#FFE3EF,#F2A7C3,#FFFFFF,#E995B8);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out infinite}
+.scene .lid{position:absolute;left:-1%;right:-1%;bottom:0;height:46%;background:linear-gradient(180deg,var(--box-lip),var(--box) 30%,var(--box-deep));border-radius:12px;box-shadow:0 34px 50px -24px rgba(0,0,0,.55);opacity:0;display:grid;place-items:center;overflow:hidden}
+.scene .lid .name{font-family:var(--f-display);font-size:clamp(16px,3vw,40px);color:#F7EDE5;position:relative;z-index:2;background:var(--box);padding:4px 18px;border-radius:8px}
+.scene .lid .rb-v{position:absolute;top:0;bottom:0;left:50%;width:5%;translate:-50% 0;background:linear-gradient(90deg,var(--ribbon-deep),var(--ribbon) 30%,#FFE6F0 50%,var(--ribbon) 70%,var(--ribbon-deep));transform-origin:top;transform:scaleY(0)}
+.scene .lid .rb-h{position:absolute;left:0;right:0;top:50%;height:22%;translate:0 -50%;background:linear-gradient(180deg,var(--ribbon-deep),var(--ribbon) 30%,#FFE6F0 50%,var(--ribbon) 70%,var(--ribbon-deep));transform-origin:left;transform:scaleX(0)}
+.scene .bow{position:absolute;left:50%;top:33%;width:15%;translate:-50% 0;transform:scale(0);z-index:3}
+.scene#scene{cursor:pointer;-webkit-tap-highlight-color:transparent;outline-offset:8px}
+.scene .cap{position:absolute;inset:0;pointer-events:none;transform-origin:50% 100%}
+.scene .row img{translate:0 var(--jy,0%)}
+.taphint{position:absolute;left:50%;bottom:-16%;translate:-50% 0;z-index:5;font:600 12.5px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:#2E1D19;background:#F7EDE5;padding:9px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);animation:hint 2.2s ease-in-out infinite;transition:opacity .3s}
+.taphint::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ribbon-deep);margin-right:8px;vertical-align:1px;box-shadow:0 0 0 0 rgba(226,175,185,.8);animation:ping 1.6s ease-out infinite}
+@keyframes hint{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes ping{to{box-shadow:0 0 0 10px rgba(226,175,185,0)}}
+.scene.open .taphint{opacity:0}
+.boxcta{display:grid;justify-items:center;gap:14px;text-align:center;max-height:0;overflow:hidden;opacity:0;transition:max-height .6s cubic-bezier(.2,.7,.2,1),opacity .4s,margin .5s}
+.boxcta.on{max-height:420px;opacity:1;margin-top:clamp(30px,5vw,50px)}
+.boxcta .bc-t{font-family:var(--f-display);font-style:italic;font-size:clamp(22px,2.6vw,30px);color:#F7EDE5;font-variation-settings:"opsz" 30}
+.bc-names{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.bc-names span{font-size:13px;color:#F7EDE5;border:1px solid rgba(247,237,229,.25);border-radius:999px;padding:7px 12px}
+.bc-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:4px}
+.btn.ghost.light{color:#F7EDE5;box-shadow:inset 0 0 0 1.5px rgba(247,237,229,.6)}
+@media (max-width:600px){.scene#scene{width:calc(100% + 16px);margin-inline:-8px;aspect-ratio:2.3/1}.scene#scene .lid{height:52%}.scene#scene .front{height:24%}.scene#scene .back{height:36%}.taphint{bottom:-20%;font-size:11.5px}}
+.scene .glint{position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%)}
+.gift .steps{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 26px;color:#D9C6BA;font-size:14px}
+.gift .steps b{color:#F7EDE5;font-weight:600}
+
+/* набори і заявка */
+.boxes{padding-block:clamp(80px,10vw,140px)}
+.boxes .intro{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:44px}
+.boxes .intro p{color:var(--muted);max-width:32em}
+@media (max-width:760px){.boxes .intro{grid-template-columns:1fr}}
+.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.size{all:unset;box-sizing:border-box;cursor:pointer;padding:22px 22px 20px;border-radius:18px;border:1.5px solid var(--line);background:var(--paper);display:grid;gap:6px;transition:border-color .25s,transform .25s}
+.size:hover{transform:translateY(-2px)}
+.size[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 4px var(--pink-soft)}
+.size b{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,3vw,38px);line-height:1}
+.size .p{font-weight:700;font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.size .s{font-size:13px;color:var(--muted)}
+.size:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+@media (max-width:560px){.sizes{grid-template-columns:1fr}.size{grid-template-columns:auto 1fr auto;align-items:baseline;gap:12px}}
+.builder{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(20px,4vw,50px);margin-top:34px;align-items:start}
+@media (max-width:900px){.builder{grid-template-columns:1fr;gap:14px}.builder>div:last-child{display:contents}.builder #mode{order:1;margin:0}.builder .modehint{order:2;margin-block:0}.builder .picker{order:3}.builder>div:first-child{order:4}.builder .order{order:5;margin-top:0}.tray{max-width:420px;width:100%;margin-inline:auto}}
+.tray{background:var(--box);border-radius:22px;padding:clamp(14px,3vw,26px);box-shadow:inset 0 0 0 6px var(--box-lip)}
+.tray .grid{display:grid;gap:10px;grid-template-columns:repeat(var(--cols,3),1fr)}
+.slot{aspect-ratio:1/1;border-radius:50%;background:var(--box-deep);box-shadow:inset 0 3px 8px rgba(0,0,0,.35);display:grid;place-items:center;min-width:0}
+.slot img{width:84%;filter:drop-shadow(0 5px 5px rgba(0,0,0,.3))}
+.tray .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;font-size:14px;color:#D9C6BA}
+.tray .meta .link{color:#F7EDE5}
+.picker{display:grid;gap:10px}
+.pick{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:14px;padding:10px 12px;border-radius:16px;border:1px solid var(--line);background:var(--paper)}
+.pick img{width:64px}
+.pick .n{font-weight:600;font-size:15px;line-height:1.25;min-width:0}
+.pick .n small{display:block;font-weight:400;color:var(--muted);font-size:12.5px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line);background:var(--ground);color:var(--ink);font:600 18px/1 var(--f-body);cursor:pointer}
+.step button:hover{border-color:var(--ink)}
+.step output{min-width:26px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.order{margin-top:22px;display:grid;gap:12px;padding:clamp(16px,3vw,26px);border-radius:20px;background:var(--paper);border:1px solid var(--line)}
+.order h3{font-size:28px}
+.order label{font-size:13px;color:var(--muted);display:grid;gap:6px}
+.order input,.order textarea,.order select{font:inherit;font-size:15px;color:var(--ink);background:var(--ground);border:1px solid var(--line);border-radius:12px;padding:12px 14px;width:100%}
+.order textarea{min-height:76px;resize:vertical}
+.order .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.order .two{grid-template-columns:1fr}}
+.total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
+.total b{font-family:var(--f-display);font-weight:400;font-size:36px;font-variant-numeric:tabular-nums}
+.total small{display:block;font-size:12px;color:var(--muted)}
+.status{font-size:14px;color:var(--ink);min-height:1.4em}
+.status.err{color:#B4325F}
+
+/* підтвердження */
+.done[hidden]{display:none}
+.done{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:max(16px, env(safe-area-inset-left, 0px));background:color-mix(in srgb,var(--box-deep) 70%,transparent);backdrop-filter:blur(6px)}
+.done .card{position:relative;width:min(560px,100%);max-height:calc(100% - 32px);overflow:auto;background:var(--paper);color:var(--ink);border-radius:24px;padding:clamp(20px,4vw,34px);display:grid;gap:16px;text-align:center}
+.done .mini{position:relative;width:min(340px,90%);margin:0 auto}
+.done h3{font-size:clamp(28px,4vw,40px)}
+.done pre{white-space:pre-wrap;text-align:left;font:13.5px/1.55 var(--f-body);background:var(--ground);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0}
+.done .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.done .x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--ground);color:var(--ink);font-size:18px;cursor:pointer}
+canvas.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:90}
+
+/* приводи */
+.occ{padding-block:clamp(70px,9vw,120px);border-top:1px solid var(--line);background:var(--paper)}
+.occ .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.occ .card{position:relative;border-radius:22px;padding:26px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;overflow:hidden;background:var(--ground);border:1px solid var(--line)}
+.occ .card img{position:absolute;width:40%;top:8%;right:6%;rotate:-12deg;filter:drop-shadow(0 12px 12px rgba(var(--sh),.18));transition:rotate .6s cubic-bezier(.2,.7,.2,1),translate .6s cubic-bezier(.2,.7,.2,1)}
+.occ .card:hover img{rotate:4deg;translate:-8px 6px}
+.occ .card b{font-family:var(--f-display);font-weight:400;font-size:30px;line-height:1.1;position:relative}
+.occ .card p{color:var(--muted);font-size:15px;max-width:22em;position:relative}
+@media (max-width:860px){.occ .cards{grid-template-columns:1fr}.occ .card{min-height:230px}.occ .card img{width:30%}}
+
+/* питання */
+.faq{padding-block:clamp(70px,9vw,120px)}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,70px)}
+@media (max-width:820px){.faq .wrap{grid-template-columns:1fr}}
+details{border-bottom:1px solid var(--line);padding-block:18px}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--f-display);font-size:26px;line-height:.8;color:var(--pink);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin-top:10px;max-width:38em}
+
+/* Instagram і фінал */
+.final{position:relative;overflow:clip;padding-block:clamp(80px,10vw,140px);background:var(--pink-soft);text-align:center}
+.final h2{font-size:clamp(40px,7vw,96px)}
+.final p{color:var(--muted);margin:18px auto 0;max-width:30em}
+.final .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.final .orbit img{position:absolute;width:clamp(90px,12vw,170px);filter:drop-shadow(0 12px 12px rgba(var(--sh),.18))}
+@media (max-width:700px){.final .orbit img{opacity:.5;width:84px}.final .orbit img:nth-child(n+3){display:none}.final .wrap{padding-top:40px}}
+
+footer{padding-block:56px calc(110px + env(safe-area-inset-bottom,0px));background:var(--box-deep);color:#F7EDE5}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:30px}
+footer .big{font-family:var(--f-display);font-size:clamp(34px,5vw,60px);line-height:1}
+footer h4{margin:0 0 10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#D9C6BA;font-weight:600}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer .muted{color:#D9C6BA}
+footer .copy{grid-column:1/-1;font-size:13px;color:#D9C6BA;border-top:1px solid #4A332D;padding-top:20px;margin-top:20px}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
+
+/* ательє: відео з кухні */
+.atelier{background:var(--box-deep);color:#F7EDE5;overflow:clip}
+.atelier .wrap{padding-block:clamp(70px,9vw,130px)}
+.atelier .eyebrow{color:#D9C6BA}
+.atelier .intro{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin-bottom:clamp(30px,5vw,56px)}
+.atelier .intro p{color:#D9C6BA;max-width:32em}
+@media (max-width:760px){.atelier .intro{grid-template-columns:1fr}}
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.6vw,20px);align-items:start}
+.reel{margin:0;display:grid;gap:12px}
+.reel:nth-child(even){margin-top:clamp(30px,6vw,80px)}
+.reel .frame{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:9/15;background:#1E1311;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.reel figcaption{font-family:var(--f-display);font-style:italic;font-size:clamp(17px,1.6vw,21px);line-height:1.3;color:#F7EDE5;font-variation-settings:"opsz" 30}
+.reel figcaption small{display:block;font:500 12px/1.4 var(--f-body);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#D9C6BA;margin-bottom:4px}
+@media (max-width:860px){.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.reels::-webkit-scrollbar{display:none}.reel{flex:0 0 68%;scroll-snap-align:center}.reel:nth-child(even){margin-top:0}}
+.gift .intro .giftvid{position:relative;justify-self:center;width:min(275px,100%)}
+.gift .intro .giftvid::before{content:"";position:absolute;inset:-18% -30%;background:radial-gradient(closest-side,rgba(226,175,185,.22),transparent 70%);z-index:0}
+.gift .intro .giftvid .vf{position:relative;z-index:1;border-radius:18px;overflow:hidden;aspect-ratio:560/1142;max-height:560px;margin-inline:auto;box-shadow:0 30px 60px -28px rgba(0,0,0,.75),0 0 0 1px rgba(247,237,229,.08)}
+.gift .intro .giftvid video{width:100%;height:100%;object-fit:cover;display:block}
+.gift .intro{grid-template-columns:1fr}
+.gift .intro .txt p{margin-top:18px;color:#D9C6BA;max-width:32em}
+@media (max-width:760px){.gift .intro .giftvid{width:62%}}
+.order-sub{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:end;margin:clamp(60px,8vw,100px) 0 28px;padding-top:clamp(40px,6vw,70px);border-top:1px solid var(--line)}
+.order-sub p{color:var(--muted);max-width:32em}
+@media (max-width:760px){.order-sub{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <nav aria-label="Sections">
+      <a href="#atelier" data-t="nav.atelier"></a>
+      <a href="#flavours" data-t="nav.flavours"></a>
+      <a href="#gift" data-t="nav.gift"></a>
+      <a href="#faq" data-t="nav.faq"></a>
+    </nav>
+    <div class="right">
+      <div class="lang" role="group" aria-label="Language / Langue">
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      </div>
+      <a class="mark" href="#top">Ira Macarons</a>
+      <a class="btn sm hbtn" href="#order" data-t="nav.cta"></a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" data-t="hero.eyebrow"></p>
+      <h1 class="split" data-t="hero.title" data-html></h1>
+      <p class="lead" data-t="hero.lead"></p>
+      <div class="cta">
+        <a class="btn" href="#order" data-t="hero.cta1"></a>
+        <a class="btn ghost" href="#flavours" data-t="hero.cta2"></a>
+      </div>
+      <div class="facts">
+        <div><b>5</b><span data-t="hero.f1"></span></div>
+        <div><b>6 · 12 · 24</b><span data-t="hero.f2"></span></div>
+        <div><b data-t="hero.f3b"></b><span data-t="hero.f3"></span></div>
+      </div>
+    </div>
+    <div class="tower">
+      <img src="img/white.webp" width="1200" height="846" alt="" fetchpriority="high">
+      <img src="img/oreo.webp" width="1200" height="747" alt="" fetchpriority="high">
+      <img src="img/caramel.webp" width="1200" height="803" alt="" fetchpriority="high">
+      <img src="img/milk.webp" width="1200" height="775" alt="" fetchpriority="high">
+      <img src="img/pistachio.webp" width="1200" height="782" alt="" fetchpriority="high">
+      <canvas class="sparkle" aria-hidden="true"></canvas>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="row" id="ticker"></div></div>
+
+<section class="atelier" id="atelier" aria-labelledby="at-h">
+  <div class="wrap">
+    <div class="intro">
+      <div><p class="eyebrow" data-t="at.eyebrow"></p><h2 id="at-h" class="split" data-t="at.title"></h2></div>
+      <p data-t="at.lead"></p>
+    </div>
+    <div class="reels">
+      <figure class="reel"><div class="frame"><video muted loop playsinline preload="none" poster="vid/crack.webp" src="vid/crack.mp4"></video></div><figcaption><small data-t="at.1s"></small><span data-t="at.1"></span></figcaption></figure>
+      <figure class="reel"><div class="frame"><video muted loop playsinline preload="none" poster="vid/piping.webp" src="vid/piping.mp4"></video></div><figcaption><small data-t="at.2s"></small><span data-t="at.2"></span></figcaption></figure>
+      <figure class="reel"><div class="frame"><video muted loop playsinline preload="none" poster="vid/pistachio.webp" src="vid/pistachio.mp4"></video></div><figcaption><small data-t="at.3s"></small><span data-t="at.3"></span></figcaption></figure>
+      <figure class="reel"><div class="frame"><video muted loop playsinline preload="none" poster="vid/whole.webp" src="vid/whole.mp4"></video></div><figcaption><small data-t="at.4s"></small><span data-t="at.4"></span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="flavours" aria-labelledby="fl-h">
+  <div class="sec-head">
+    <div class="wrap">
+      <div><p class="eyebrow" data-t="fl.eyebrow"></p><h2 id="fl-h" class="split" data-t="fl.title"></h2></div>
+      <p data-t="fl.lead"></p>
+    </div>
+  </div>
+  <div id="flavourList"></div>
+</section>
+
+<section class="gift" id="gift" aria-labelledby="gift-h">
+  <div class="wrap">
+    <div class="intro">
+      <div class="txt"><p class="eyebrow" data-t="gift.eyebrow"></p><h2 id="gift-h" class="split" data-t="gift.title"></h2><p data-t="gift.lead"></p></div>
+      
+    </div>
+    <div class="scene" id="scene" role="button" tabindex="0" aria-expanded="false" data-tl="gift.open">
+      <div class="back"></div>
+      <div class="row">
+        <img src="img/pistachio-s.webp" width="480" height="313" alt="">
+        <img src="img/white-s.webp" width="480" height="338" alt="">
+        <img src="img/caramel-s.webp" width="480" height="321" alt="">
+        <img src="img/milk-s.webp" width="480" height="310" alt="">
+        <img src="img/oreo-s.webp" width="480" height="299" alt="">
+        <img src="img/white-s.webp" width="480" height="338" alt="">
+      </div>
+      <div class="front"><span>Ira Macarons</span></div>
+      <div class="cap">
+      <div class="lid">
+        <div class="rb-v"></div><div class="rb-h"></div>
+        <span class="name">Ira Macarons</span>
+        <div class="glint"></div>
+      </div>
+      <svg class="bow" viewBox="0 0 200 110" aria-hidden="true">
+        <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#D9789F"/><stop offset=".45" stop-color="#FFE6F0"/><stop offset="1" stop-color="#E58AB0"/></linearGradient></defs>
+        <path d="M100 55 C70 5 10 0 18 40 C24 70 70 66 100 55Z" fill="url(#rg)"/>
+        <path d="M100 55 C130 5 190 0 182 40 C176 70 130 66 100 55Z" fill="url(#rg)"/>
+        <path d="M96 58 L70 108 L86 104 L100 62Z M104 58 L130 108 L114 104 L100 62Z" fill="#D9789F"/>
+        <ellipse cx="100" cy="56" rx="14" ry="12" fill="#F2A7C3"/>
+      </svg>
+      </div>
+      <span class="taphint" aria-hidden="true" data-t="gift.tap"></span>
+    </div>
+    <div class="boxcta" id="boxcta" aria-live="polite">
+      <p class="bc-t" data-t="gift.inside"></p>
+      <div class="bc-names" id="bcNames"></div>
+      <div class="bc-acts"><button class="btn" type="button" id="bcBuild" data-t="gift.build"></button><button class="btn ghost light" type="button" id="bcClose" data-t="gift.close"></button></div>
+    </div>
+    <div class="steps" id="giftSteps"></div>
+  </div>
+</section>
+
+<section class="boxes" id="order" aria-labelledby="order-h">
+  <div class="wrap">
+    <div class="intro">
+      <div><p class="eyebrow" data-t="order.eyebrow"></p><h2 id="order-h" class="split" data-t="order.title"></h2></div>
+      <p data-t="order.lead"></p>
+    </div>
+    <div class="sizes" role="group" id="sizes"></div>
+    <div class="builder">
+      <div>
+        <div class="tray">
+          <div class="grid" id="tray"></div>
+          <div class="meta"><span id="fill"></span><button class="link" type="button" id="mix" data-t="order.mix"></button></div>
+        </div>
+      </div>
+      <div>
+        <div class="mode" role="group" id="mode"><button type="button" data-mode="one" aria-pressed="true"></button><button type="button" data-mode="mix" aria-pressed="false"></button></div>
+        <p class="modehint" id="modeHint"></p>
+        <div class="picker" id="picker"></div>
+        <div class="order">
+          <div class="total"><span><span data-t="form.total"></span><small data-t="form.tax"></small></span><b id="sum"></b></div>
+          <button class="btn paybtn" type="button" id="toCheckout" data-t="cart.checkout"></button>
+          <p class="status" id="status" role="status"></p>
+        </div>
+      </div>
+    </div>
+    <div class="order-sub"><div><p class="eyebrow" data-t="order.eyebrow2"></p><h2 class="split" data-t="order.title2" style="font-size:clamp(32px,4.4vw,54px)"></h2></div><p data-t="order.lead2"></p></div>
+    <div class="ready" id="ready"></div>
+  </div>
+</section>
+
+<section class="occ" aria-labelledby="occ-h">
+  <div class="wrap">
+    <p class="eyebrow" data-t="occ.eyebrow"></p>
+    <h2 id="occ-h" class="split" data-t="occ.title"></h2>
+    <div class="cards">
+      <div class="card"><img src="img/white-s.webp" width="480" height="338" alt="" loading="lazy"><b data-t="occ.1"></b><p data-t="occ.1p"></p></div>
+      <div class="card"><img src="img/pistachio-s.webp" width="480" height="313" alt="" loading="lazy"><b data-t="occ.2"></b><p data-t="occ.2p"></p></div>
+      <div class="card"><img src="img/oreo-s.webp" width="480" height="299" alt="" loading="lazy"><b data-t="occ.3"></b><p data-t="occ.3p"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div><p class="eyebrow" data-t="faq.eyebrow"></p><h2 id="faq-h" class="split" data-t="faq.title"></h2></div>
+    <div id="faqList"></div>
+  </div>
+</section>
+
+<section class="final" aria-labelledby="final-h">
+  <div class="orbit" aria-hidden="true">
+    <img src="img/milk-s.webp" width="480" height="310" alt="" loading="lazy" style="left:3%;top:6%">
+    <img src="img/caramel-s.webp" width="480" height="321" alt="" loading="lazy" style="right:4%;top:6%">
+    <img src="img/white-s.webp" width="480" height="338" alt="" loading="lazy" style="left:9%;bottom:10%">
+    <img src="img/pistachio-s.webp" width="480" height="313" alt="" loading="lazy" style="right:10%;bottom:12%">
+  </div>
+  <div class="wrap">
+    <p class="eyebrow">Instagram</p>
+    <h2 id="final-h" class="split" data-t="final.title"></h2>
+    <p data-t="final.lead"></p>
+    <div class="cta">
+      <a class="btn" href="#order" data-t="final.cta1"></a>
+      <a class="btn ghost" href="https://www.instagram.com/" target="_blank" rel="noopener" data-t="final.cta2"></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><p class="big">Ira Macarons</p><p class="muted" style="margin-top:10px" data-t="foot.tag"></p></div>
+    <div><h4 data-t="foot.contact"></h4><ul><li>Instagram: @handle</li><li>E-mail: hello@…</li><li data-t="foot.city"></li></ul></div>
+    <div><h4 data-t="foot.flavours"></h4><ul id="footFl"></ul></div>
+    <p class="copy">© 2026 Ira Macarons</p>
+  </div>
+</footer>
+
+<div class="cartbar off" id="cartbar" role="region" aria-label="Cart">
+  <div class="dots" id="cartDots"></div>
+  <div class="ct" id="cartText"></div>
+  <button class="btn" type="button" id="cartGo" data-t="cart.checkout"></button>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <form class="panel" id="checkout" novalidate role="dialog" aria-modal="true" aria-labelledby="co-h">
+    <div class="head"><h3 id="co-h" data-t="co.title"></h3><button class="x" type="button" id="sheetX" aria-label="Close">×</button></div>
+    <div class="lines" id="coLines"></div>
+    <div class="two">
+      <label for="o-name"><span data-t="form.name"></span><input id="o-name" name="name" autocomplete="name"></label>
+      <label for="o-contact"><span data-t="form.contact"></span><input id="o-contact" name="contact" autocomplete="email"></label>
+    </div>
+    <div class="two">
+      <label for="o-date"><span data-t="form.date"></span><input id="o-date" name="date" type="date"></label>
+      <label for="o-way"><span data-t="form.way"></span><select id="o-way" name="way"><option value="pickup" data-t="form.pickup"></option><option value="delivery" data-t="form.delivery"></option></select></label>
+    </div>
+    <label for="o-gift"><span data-t="form.gift"></span><textarea id="o-gift" name="gift" maxlength="160"></textarea></label>
+    <div class="giftcard" aria-hidden="true"><small>Ira Macarons</small><p id="giftPrev" class="empty"></p></div>
+    <label for="o-note"><span data-t="form.note"></span><textarea id="o-note" name="note"></textarea></label>
+    <div class="total"><span><span data-t="form.total"></span><small data-t="form.tax"></small></span><b id="coSum"></b></div>
+    <button class="btn paybtn" type="submit" id="payBtn"></button>
+    <div class="payicons"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>Google Pay</span></div>
+    <p class="status" id="coStatus" role="status"></p>
+  </form>
+</div>
+
+
+
+<div class="done" id="done" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="done-h">
+    <button class="x" type="button" id="doneX" aria-label="Close">×</button>
+    <div class="scene mini" id="mini" aria-hidden="true">
+      <div class="back"></div>
+      <div class="row"><img src="img/pistachio-s.webp" alt=""><img src="img/white-s.webp" alt=""><img src="img/caramel-s.webp" alt=""><img src="img/milk-s.webp" alt=""><img src="img/oreo-s.webp" alt=""><img src="img/white-s.webp" alt=""></div>
+      <div class="front"><span>Ira Macarons</span></div>
+      <div class="lid"><div class="rb-v"></div><div class="rb-h"></div><span class="name" style="font-size:18px">Ira Macarons</span></div>
+    </div>
+    <h3 id="done-h" data-t="done.title"></h3>
+    <p style="color:var(--muted)" data-t="done.lead"></p>
+    <pre id="summary"></pre>
+    <div class="acts">
+      <a class="btn" href="https://www.instagram.com/" target="_blank" rel="noopener" data-t="done.ig"></a>
+      <button class="btn ghost" type="button" id="copy" data-t="done.copy"></button>
+    </div>
+    <p class="status" id="copyStatus" role="status"></p>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Ira Macarons","description":"Handmade French macarons, made to order","servesCuisine":"French pastry","currenciesAccepted":"CAD","areaServed":"CA",
+"makesOffer":[
+{"@type":"Offer","priceCurrency":"CAD","price":"17","itemOffered":{"@type":"Product","name":"Box of 6 macarons"}},
+{"@type":"Offer","priceCurrency":"CAD","price":"32","itemOffered":{"@type":"Product","name":"Box of 12 macarons"}},
+{"@type":"Offer","priceCurrency":"CAD","price":"60","itemOffered":{"@type":"Product","name":"Box of 24 macarons"}}]}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(function(){
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const PIECE = 3;
+const SIZES = [{n:6,price:17,cols:3,key:"s6"},{n:12,price:32,cols:4,key:"s12"},{n:24,price:60,cols:6,key:"s24"}];
+const FL = [
+ {id:"pistachio",tint:"--c-pistachio",w:1200,h:782},
+ {id:"caramel",tint:"--c-caramel",w:1200,h:803},
+ {id:"oreo",tint:"--c-oreo",w:1200,h:747},
+ {id:"milk",tint:"--c-milk",w:1200,h:775},
+ {id:"white",tint:"--c-white",w:1200,h:846}
+];
+const T = {
+en:{
+ "gift.tap":"Tap to open","gift.open":"Open the gift box","gift.inside":"Six macarons, one ribbon, your card","gift.build":"Build this box","gift.close":"Close the box","nav.cta":"Order","cart.from":(p)=>`Boxes from ${p}`,"nav.flavours":"Flavours","nav.atelier":"Atelier","nav.gift":"Gift box","nav.order":"Order","nav.faq":"FAQ",
+ "hero.eyebrow":"Handmade French macarons","hero.title":"Crisp shell. <span class=\"sheen\">Tender</span> heart.",
+ "hero.lead":"A crackle of almond shell, then a soft, chewy centre and a thick layer of cream. Five flavours, baked in small batches and packed fresh for you.",
+ "hero.cta1":"Shop boxes","hero.cta2":"See the flavours","hero.f1":"signature flavours","hero.f2":"macarons per box","hero.f3b":"Made to order","hero.f3":"a fresh batch just for you",
+ "fl.eyebrow":"The collection","fl.title":"Five flavours, each with its own colour","fl.lead":"Every macaron on this page is real, photographed in our kitchen. Tap “See inside” to look at the filling.",
+ "fl.inside":"See inside","fl.whole":"Back to whole","fl.each":"each",
+ "gift.eyebrow":"Ready to gift","gift.title":"Packed by hand, tied with a ribbon","gift.lead":"Each order is placed into its box by hand, closed and finished with a ribbon. Add a card with your message at checkout.",
+ "gift.s":["<b>1</b> Fresh batch","<b>2</b> Packed by hand","<b>3</b> Ribbon and card"],
+
+ "fl.add":"Add one","fl.buy6":(p)=>`Box of 6 · ${p}`,
+ "mode.mix":"Assorted","mode.one":"One flavour","mode.hint.mix":"Mix flavours however you like.","mode.hint.one":"Tap a flavour and the whole box is filled with it.",
+ "pick.fill":(n)=>`All ${n}`,"pick.chosen":"In your box ✓","fl.added":(n)=>`${n} added`,
+ "order.eyebrow":"Shop","order.title":"Order your box","order.lead":"Start with a box of your favourite flavour: one tap fills it. Prefer variety? Switch to Assorted, or pick a ready assortment below.",
+ "err.pick":"Tap a flavour to fill your box first.",
+ "at.eyebrow":"L’atelier","at.title":"Made by hand, batch by batch","at.lead":"Short clips from our kitchen: the shells, the cream, and what you find when you break one open.",
+ "at.1s":"Inside","at.1":"Crisp outside, chewy inside","at.2s":"Filling","at.2":"Every shell filled by hand","at.3s":"Pistachio","at.3":"A generous swirl of pistachio cream","at.4s":"Fresh","at.4":"Baked in small batches",
+ "order.eyebrow2":"Assorted","order.title2":"Ready assortments","order.lead2":"Boxes with every flavour, chosen for you. Buy in one tap or adjust the mix.",
+ "r.6":["Discovery","One of each flavour plus a favourite. The easiest way to meet the collection."],
+ "r.12":["Signature","The full collection, two or three of each flavour. Our most loved box."],
+ "r.24":["Celebration","Twenty-four macarons for a party, a shower or the office."],
+ "r.tag":"Bestseller","r.buy":"Buy now","r.custom":"Customise",
+ "cart.checkout":"Checkout","cart.box":(n)=>`Box of ${n}`,
+ "co.title":"Checkout","co.pay":(p)=>`Pay ${p}`,
+ "co.note":"Secure card and Apple Pay / Google Pay checkout (Stripe) connects here at launch. For now, send the order on Instagram.",
+
+ "order.mix":"Even assortment","order.fill":(a,b)=>`${a} of ${b} placed`,"order.full":"The box is full. Remove a flavour or choose a larger box.",
+ "s6":"a first taste","s12":"most popular","s24":"for a party or the office","pcs":"pcs",
+ "form.title":"Your details","form.name":"Name","form.contact":"E-mail or phone","form.date":"Date needed","form.way":"Pickup or delivery","form.pickup":"Pickup","form.delivery":"Delivery",
+ "form.note":"Notes: delivery address, allergies","form.gift":"Gift card message (optional)","form.giftph":"Your words will appear here","form.total":"Total","form.tax":"taxes extra, if applicable","form.submit":"Send request",
+ "err.box":(t,n)=>`Your box has ${t} of ${n}. Add ${n-t} more or tap “Even assortment”.`,"err.name":"Please add your name.","err.contact":"Please add an e-mail or phone so we can confirm.",
+ "done.title":"Your box is ready","done.lead":"Secure online payment connects here at launch. For now, send the order on Instagram and we will confirm the date, pickup or delivery.","done.ig":"Send on Instagram","done.copy":"Copy request","done.copied":"Copied. Paste it into your message.","done.manual":"Select the text above and copy it.",
+ "sum.head":"Order request — Ira Macarons","sum.box":(n,p)=>`Box of ${n} — ${p}`,"sum.name":"Name","sum.contact":"Contact","sum.date":"Date","sum.way":"Pickup / delivery","sum.note":"Notes","sum.gift":"Card",
+ "occ.eyebrow":"Occasions","occ.title":"A box for every reason",
+ "occ.1":"Birthdays","occ.1p":"A bright box instead of a cake, or next to it. Add a card with your wishes.",
+ "occ.2":"Weddings & showers","occ.2p":"Favours for guests and a dessert table in your colours. Tell us the date and the number of guests.",
+ "occ.3":"Corporate gifts","occ.3p":"Boxes for clients and the team. Write to us about quantities and dates.",
+ "faq.eyebrow":"Questions","faq.title":"Good to know",
+ "faq":[
+  ["How far ahead should I order?","Every batch is made to order. Send your request with the date you need, and we will confirm availability."],
+  ["How should I store macarons?","In the fridge, in a closed box. Take them out 15–20 minutes before serving: the flavour opens up at room temperature."],
+  ["What allergens do they contain?","Macaron shells are made with almond flour and egg whites, and the fillings contain dairy. Cookies & Cream contains wheat. Please tell us about any allergy before ordering."],
+  ["Do you deliver?","Pickup or delivery is arranged when we confirm your order. Write your address in the notes."],
+  ["Can I choose the flavours?","Yes. Build the box above, or tap “Even assortment” and we will mix all five."]
+ ],
+ "final.title":"Follow the fresh batches","final.lead":"New flavours, boxes and seasonal sets appear on Instagram first.","final.cta1":"Build your box","final.cta2":"Open Instagram",
+ "foot.tag":"Handmade French macarons","foot.contact":"Orders","foot.flavours":"Flavours","foot.city":"City, Canada",
+ "f.pistachio":["Pistachio","Pistache","Pale green shells and a white chocolate cream with real pistachio paste. Rich and nutty.",["pistachio paste","white chocolate","nutty"]],
+ "f.caramel":["Salted Caramel","Caramel au beurre salé","Caramel with a pinch of salt. Sweet and salty in one bite, the flavour people come back for.",["caramel","pinch of salt","buttery"]],
+ "f.oreo":["Cookies & Cream","Biscuits et crème","Black shells and a cream filling with chocolate cookie crumbs. A childhood favourite, done the French way.",["chocolate cookie","cream"]],
+ "f.milk":["Milk Chocolate","Chocolat au lait","Sky-blue shells and a ganache of milk and white chocolate. Smooth and velvety, for chocolate lovers.",["milk chocolate","white chocolate","ganache"]],
+ "f.white":["White Chocolate","Chocolat blanc","Bright pink shells and a white chocolate cream. Light and creamy, and the colour makes any box.",["white chocolate","creamy","for gifting"]]
+},
+fr:{
+ "gift.tap":"Touchez pour ouvrir","gift.open":"Ouvrir le coffret","gift.inside":"Six macarons, un ruban, votre carte","gift.build":"Composer ce coffret","gift.close":"Fermer le coffret","nav.cta":"Commander","cart.from":(p)=>`Coffrets dès ${p}`,"nav.flavours":"Saveurs","nav.atelier":"Atelier","nav.gift":"Coffret","nav.order":"Commander","nav.faq":"FAQ",
+ "hero.eyebrow":"Macarons français faits à la main","hero.title":"Coque croquante. Cœur <span class=\"sheen\">fondant</span>.",
+ "hero.lead":"Le craquant de la coque aux amandes, puis un cœur moelleux et une généreuse couche de crème. Cinq saveurs, en petites fournées, emballées fraîches pour vous.",
+ "hero.cta1":"Voir les coffrets","hero.cta2":"Voir les saveurs","hero.f1":"saveurs signature","hero.f2":"macarons par coffret","hero.f3b":"Sur commande","hero.f3":"une fournée fraîche pour vous",
+ "fl.eyebrow":"La collection","fl.title":"Cinq saveurs, chacune sa couleur","fl.lead":"Tous les macarons de cette page sont réels, photographiés dans notre cuisine. Touchez « Voir l’intérieur » pour découvrir la garniture.",
+ "fl.inside":"Voir l’intérieur","fl.whole":"Revenir au macaron","fl.each":"l’unité",
+ "gift.eyebrow":"Prêt à offrir","gift.title":"Emballé à la main, noué d’un ruban","gift.lead":"Chaque commande est placée à la main dans son coffret, fermée et nouée d’un ruban. Ajoutez une carte avec votre message.",
+ "gift.s":["<b>1</b> Fournée fraîche","<b>2</b> Emballé à la main","<b>3</b> Ruban et carte"],
+
+ "fl.add":"Ajouter un","fl.buy6":(p)=>`Coffret de 6 · ${p}`,
+ "mode.mix":"Assortiment","mode.one":"Une saveur","mode.hint.mix":"Mélangez les saveurs comme vous voulez.","mode.hint.one":"Touchez une saveur : tout le coffret en est rempli.",
+ "pick.fill":(n)=>`Les ${n}`,"pick.chosen":"Dans le coffret ✓","fl.added":(n)=>`${n} ajouté(s)`,
+ "order.eyebrow":"Boutique","order.title":"Commandez votre coffret","order.lead":"Commencez par un coffret de votre saveur préférée : une touche le remplit. Envie de variété ? Passez à l’assortiment, ou choisissez un coffret assorti plus bas.",
+ "err.pick":"Touchez d’abord une saveur pour remplir le coffret.",
+ "at.eyebrow":"L’atelier","at.title":"Fait main, fournée après fournée","at.lead":"Quelques images de notre cuisine : les coques, la crème, et ce qu’on découvre en cassant un macaron.",
+ "at.1s":"L’intérieur","at.1":"Croquant dehors, moelleux dedans","at.2s":"Garniture","at.2":"Chaque coque garnie à la main","at.3s":"Pistache","at.3":"Une généreuse crème pistache","at.4s":"Frais","at.4":"En petites fournées",
+ "order.eyebrow2":"Assortiment","order.title2":"Coffrets assortis","order.lead2":"Toutes les saveurs, choisies pour vous. Achetez en une touche ou ajustez le mélange.",
+ "r.6":["Découverte","Une de chaque saveur et une préférée. La façon la plus simple de découvrir la collection."],
+ "r.12":["Signature","Toute la collection, deux ou trois de chaque saveur. Notre coffret le plus aimé."],
+ "r.24":["Célébration","Vingt-quatre macarons pour une fête, un shower ou le bureau."],
+ "r.tag":"Le plus vendu","r.buy":"Acheter","r.custom":"Personnaliser",
+ "cart.checkout":"Commander","cart.box":(n)=>`Coffret de ${n}`,
+ "co.title":"Commande","co.pay":(p)=>`Payer ${p}`,
+ "co.note":"Le paiement sécurisé par carte, Apple Pay et Google Pay (Stripe) se branche ici au lancement. Pour l’instant, envoyez la commande sur Instagram.",
+
+ "order.mix":"Assortiment égal","order.fill":(a,b)=>`${a} sur ${b} placés`,"order.full":"Le coffret est plein. Retirez une saveur ou choisissez un coffret plus grand.",
+ "s6":"pour goûter","s12":"le plus demandé","s24":"pour une fête ou le bureau","pcs":"pièces",
+ "form.title":"Vos coordonnées","form.name":"Nom","form.contact":"Courriel ou téléphone","form.date":"Date souhaitée","form.way":"Ramassage ou livraison","form.pickup":"Ramassage","form.delivery":"Livraison",
+ "form.note":"Notes : adresse de livraison, allergies","form.gift":"Message de la carte (facultatif)","form.giftph":"Vos mots apparaîtront ici","form.total":"Total","form.tax":"taxes en sus, le cas échéant","form.submit":"Envoyer la demande",
+ "err.box":(t,n)=>`Votre coffret contient ${t} sur ${n}. Ajoutez-en ${n-t} ou touchez « Assortiment égal ».`,"err.name":"Veuillez indiquer votre nom.","err.contact":"Veuillez indiquer un courriel ou un téléphone pour la confirmation.",
+ "done.title":"Votre coffret est prêt","done.lead":"Le paiement en ligne sécurisé se branche ici au lancement. Pour l’instant, envoyez la commande sur Instagram : nous confirmerons la date, le ramassage ou la livraison.","done.ig":"Envoyer sur Instagram","done.copy":"Copier la demande","done.copied":"Copié. Collez-le dans votre message.","done.manual":"Sélectionnez le texte ci-dessus et copiez-le.",
+ "sum.head":"Demande de commande — Ira Macarons","sum.box":(n,p)=>`Coffret de ${n} — ${p}`,"sum.name":"Nom","sum.contact":"Contact","sum.date":"Date","sum.way":"Ramassage / livraison","sum.note":"Notes","sum.gift":"Carte",
+ "occ.eyebrow":"Occasions","occ.title":"Un coffret pour chaque occasion",
+ "occ.1":"Anniversaires","occ.1p":"Un coffret coloré à la place du gâteau, ou à côté. Ajoutez une carte avec vos vœux.",
+ "occ.2":"Mariages et showers","occ.2p":"Cadeaux pour les invités et table sucrée à vos couleurs. Indiquez-nous la date et le nombre d’invités.",
+ "occ.3":"Cadeaux d’entreprise","occ.3p":"Des coffrets pour vos clients et votre équipe. Écrivez-nous pour les quantités et les dates.",
+ "faq.eyebrow":"Questions","faq.title":"Bon à savoir",
+ "faq":[
+  ["Combien de temps à l’avance commander ?","Chaque fournée est préparée sur commande. Envoyez votre demande avec la date souhaitée et nous confirmerons la disponibilité."],
+  ["Comment conserver les macarons ?","Au réfrigérateur, dans une boîte fermée. Sortez-les 15 à 20 minutes avant de servir : les saveurs s’expriment à température ambiante."],
+  ["Quels allergènes contiennent-ils ?","Les coques sont faites de poudre d’amande et de blancs d’œufs, et les garnitures contiennent des produits laitiers. Biscuits et crème contient du blé. Signalez-nous toute allergie avant de commander."],
+  ["Livrez-vous ?","Le ramassage ou la livraison se fixe lors de la confirmation. Indiquez votre adresse dans les notes."],
+  ["Puis-je choisir les saveurs ?","Oui. Composez le coffret ci-dessus, ou touchez « Assortiment égal » et nous mélangerons les cinq."]
+ ],
+ "final.title":"Suivez les fournées fraîches","final.lead":"Nouvelles saveurs, coffrets et éditions saisonnières : tout paraît d’abord sur Instagram.","final.cta1":"Composer mon coffret","final.cta2":"Ouvrir Instagram",
+ "foot.tag":"Macarons français faits à la main","foot.contact":"Commandes","foot.flavours":"Saveurs","foot.city":"Ville, Canada",
+ "f.pistachio":["Pistache","Pistachio","Coques vert tendre et crème au chocolat blanc à la vraie pâte de pistache. Riche et gourmand.",["pâte de pistache","chocolat blanc","noisetté"]],
+ "f.caramel":["Caramel salé","Salted Caramel","Caramel avec une pincée de sel. Sucré et salé en une bouchée, la saveur à laquelle on revient.",["caramel","pincée de sel","beurré"]],
+ "f.oreo":["Biscuits et crème","Cookies & Cream","Coques noires et crème aux éclats de biscuit au chocolat. Un goût d’enfance, à la française.",["biscuit au chocolat","crème"]],
+ "f.milk":["Chocolat au lait","Milk Chocolate","Coques bleu ciel et ganache au chocolat au lait et au chocolat blanc. Onctueux et velouté, pour les amateurs de chocolat.",["chocolat au lait","chocolat blanc","ganache"]],
+ "f.white":["Chocolat blanc","White Chocolate","Coques rose vif et crème au chocolat blanc. Léger et crémeux, une couleur qui illumine chaque coffret.",["chocolat blanc","crémeux","à offrir"]]
+}};
+let lang = "en";
+try{ lang = localStorage.getItem("pc-lang") || (navigator.language||"en").slice(0,2); }catch(_){ lang=(navigator.language||"en").slice(0,2); }
+if(!T[lang]) lang="en";
+const t = k => T[lang][k];
+const money = n => lang==="fr" ? `${n},00 $` : `$${n}.00`;
+
+/* ---- рендер ---- */
+const flHost = document.getElementById("flavourList");
+function renderFlavours(){
+  flHost.innerHTML = FL.map((f,i)=>{ const [name,sub,desc,notes]=t("f."+f.id); return `
+  <article class="flavour" data-tint="${f.tint}">
+   <div class="wrap">
+    <div class="stage" style="--sw:var(${f.tint})"><div class="bits" data-kind="${f.id}" aria-hidden="true"></div>
+      <div class="disc"></div><div class="floor"></div>
+      <img class="whole" src="img/${f.id}.webp" width="${f.w}" height="${f.h}" loading="lazy" alt="${name}">
+      <div class="cut"><img src="img/in-${f.id}.webp" width="900" height="1200" loading="lazy" alt="${name}"></div>
+    </div>
+    <div>
+      <p class="num">${String(i+1).padStart(2,"0")} / 05</p>
+      <h3>${name}</h3><p class="sub">${sub}</p>
+      <p class="desc">${desc}</p>
+      <p class="ingr">${notes.length>1?notes.slice(0,-1).join(", ")+" & "+notes[notes.length-1]:notes[0]}</p>
+      <div class="row"><span class="price">${money(PIECE)}<small>${t("fl.each")}</small></span>
+      <button class="add" type="button" data-buy6="${f.id}">${t("fl.buy6")(money(SIZES[0].price))}</button>
+      <button class="buy6" type="button" data-add="${f.id}">${t("fl.add")}</button>
+      <button class="link peek" type="button" aria-pressed="false">${t("fl.inside")}</button></div>
+    </div>
+   </div>
+  </article>`}).join("");
+  flHost.querySelectorAll(".flavour").forEach(el=>{
+    const st=el.querySelector(".stage"), b=el.querySelector(".peek");
+    b.addEventListener("click",()=>{ const o=st.classList.toggle("open"); b.setAttribute("aria-pressed",o); b.textContent=o?t("fl.whole"):t("fl.inside"); });
+  });
+}
+function renderStatic(){
+  document.documentElement.lang = lang==="fr"?"fr-CA":"en-CA";
+  document.querySelectorAll("[data-t]").forEach(el=>{
+    if(el.dataset.splitDone) return;
+    const v=t(el.dataset.t); if(typeof v!=="string") return;
+    if(el.hasAttribute("data-html")) el.innerHTML=v; else el.textContent=v;
+  });
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  const names = FL.map(f=>t("f."+f.id)[0]);
+  document.getElementById("ticker").innerHTML = [...names,...names].map(n=>`<span>${n}</span>`).join("");
+  document.getElementById("footFl").innerHTML = names.map(n=>`<li>${n}</li>`).join("");
+  document.getElementById("giftSteps").innerHTML = t("gift.s").map(s=>`<span>${s}</span>`).join("");
+  document.getElementById("scene").setAttribute("aria-label", t("gift.open"));
+  document.getElementById("bcNames").innerHTML = ["pistachio","white","caramel","milk","oreo"].map(id=>`<span>${t("f."+id)[0]}</span>`).join("");
+  document.getElementById("faqList").innerHTML = t("faq").map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+  document.querySelector(".tower").setAttribute("aria-label", names.join(", "));
+}
+
+/* ---- конструктор ---- */
+let size = SIZES[0]; let mode="one";
+const counts = Object.fromEntries(FL.map(f=>[f.id,0]));
+const sizesEl=document.getElementById("sizes"), tray=document.getElementById("tray"), picker=document.getElementById("picker");
+const total=()=>Object.values(counts).reduce((a,b)=>a+b,0);
+function mix(){ FL.forEach(f=>counts[f.id]=0); for(let i=0;i<size.n;i++) counts[FL[i%FL.length].id]++; }
+function renderBuilder(animIdx){
+  sizesEl.setAttribute("aria-label", t("order.title"));
+  sizesEl.innerHTML = SIZES.map((s,i)=>`<button class="size" type="button" data-i="${i}" aria-pressed="${s===size}"><b>${s.n} ${t("pcs")}</b><span class="p">${money(s.price)}</span><span class="s">${t(s.key)}</span></button>`).join("");
+  document.querySelectorAll("#mode button").forEach(b=>{ b.textContent=t("mode."+b.dataset.mode); b.setAttribute("aria-pressed",b.dataset.mode===mode); });
+  document.getElementById("modeHint").textContent=t("mode.hint."+mode);
+  picker.innerHTML = FL.map(f=>{ const [name,sub]=t("f."+f.id); const on=mode==="one"&&counts[f.id]===size.n; return `<div class="pick${on?" chosen":""}" data-id="${f.id}">
+    <img src="img/${f.id}-s.webp" width="480" height="${Math.round(480*f.h/f.w)}" alt="">
+    <span class="n">${name}<small>${sub}</small></span>
+    ${mode==="mix"?`<span class="step"><button type="button" data-d="-1" aria-label="− ${name}">−</button><output>${counts[f.id]}</output><button type="button" data-d="1" aria-label="+ ${name}">+</button></span>`
+      :`<button type="button" class="fillbtn" data-fill="${f.id}" aria-pressed="${on}">${on?t("pick.chosen"):t("pick.fill")(size.n)}</button>`}</div>`}).join("");
+  renderTray(animIdx);
+}
+function renderTray(animIdx){ setTimeout(()=>window.__uc&&window.__uc(),0);
+  tray.style.setProperty("--cols", size.cols);
+  const seq = FL.flatMap(f=>Array(counts[f.id]).fill(f));
+  tray.innerHTML = Array.from({length:size.n},(_,i)=>`<div class="slot">${seq[i]?`<img src="img/${seq[i].id}-s.webp" alt="">`:""}</div>`).join("");
+  picker.querySelectorAll(".pick").forEach(p=>{ const o=p.querySelector("output"); if(o) o.textContent=counts[p.dataset.id];
+    const fb=p.querySelector(".fillbtn"); if(fb){ const on=counts[p.dataset.id]===size.n; fb.setAttribute("aria-pressed",on); fb.textContent=on?t("pick.chosen"):t("pick.fill")(size.n); p.classList.toggle("chosen",on);} });
+  document.getElementById("fill").textContent = t("order.fill")(total(),size.n);
+  document.getElementById("sum").textContent = money(size.price);
+  if(window.gsap && !reduce && animIdx!=null){ const im=tray.querySelectorAll(".slot img")[animIdx]; if(im) gsap.from(im,{y:-50,scale:.5,duration:.55,ease:"back.out(2.2)"}); }
+}
+const status=document.getElementById("status");
+function say(msg,err){ status.textContent=msg||""; status.classList.toggle("err",!!err); }
+sizesEl.addEventListener("click",e=>{
+  const b=e.target.closest(".size"); if(!b) return;
+  const keep=mode==="one"?FL.find(f=>counts[f.id]>0):null;
+  size=SIZES[+b.dataset.i]; if(keep){ FL.forEach(f=>counts[f.id]=0); counts[keep.id]=size.n; } else if(mode==="one"){ FL.forEach(f=>counts[f.id]=0); } else mix(); touched=true; sizesEl.querySelectorAll(".size").forEach(x=>x.setAttribute("aria-pressed",x===b)); renderTray(); say("");
+  if(mode==="one") renderBuilder();
+  if(window.gsap && !reduce) gsap.from(tray.querySelectorAll(".slot img"),{scale:.3,opacity:0,y:-30,duration:.5,stagger:.025,ease:"back.out(1.8)"});
+});
+picker.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-d]"); if(!b) return;
+  const id=b.closest(".pick").dataset.id, d=+b.dataset.d;
+  if(d>0 && total()>=size.n){ say(t("order.full"),true); return; }
+  if(d<0 && counts[id]===0) return;
+  counts[id]+=d; say(""); touched=true;
+  let idx=null; if(d>0){ let c=0; for(const f of FL){ c+=counts[f.id]; if(f.id===id){ idx=c-1; break; } } }
+  renderTray(idx);
+});
+document.getElementById("mode").addEventListener("click",e=>{
+  const b=e.target.closest("[data-mode]"); if(!b||b.dataset.mode===mode) return;
+  mode=b.dataset.mode;
+  if(mode==="one"){ const top=FL.reduce((a,f)=>counts[f.id]>counts[a.id]?f:a,FL[0]); fillOne(top.id,false); } else { mix(); }
+  renderBuilder(); touched=true;
+});
+function fillOne(id,anim=true){
+  FL.forEach(f=>counts[f.id]=0); counts[id]=size.n; renderTray();
+  if(anim && window.gsap && !reduce) gsap.from(tray.querySelectorAll(".slot img"),{y:-60,scale:.4,opacity:0,duration:.5,stagger:.03,ease:"back.out(2)"});
+}
+picker.addEventListener("click",e=>{ const b=e.target.closest("[data-fill]"); if(!b) return; fillOne(b.dataset.fill); touched=true; updateCart(); });
+document.getElementById("mix").addEventListener("click",()=>{ mode="mix"; mix(); renderBuilder(); say("");
+  if(window.gsap && !reduce) gsap.from(tray.querySelectorAll(".slot img"),{scale:.3,opacity:0,duration:.4,stagger:.02,ease:"back.out(1.8)"}); });
+
+/* ---- кошик і оформлення ---- */
+const done=document.getElementById("done"), summary=document.getElementById("summary"), copyStatus=document.getElementById("copyStatus");
+const sheet=document.getElementById("sheet"), cartbar=document.getElementById("cartbar");
+let touched=false, pastHero=false, inOrder=false;
+function goOrder(){ const el=document.getElementById("order"); if(window.__lenis) window.__lenis.scrollTo(el,{offset:-70}); else el.scrollIntoView({behavior:"smooth"}); }
+function updateCart(){
+  const n=total();
+  if(n===0){ document.getElementById("cartText").innerHTML=`${t("cart.from")(money(SIZES[0].price))}`; document.getElementById("cartDots").innerHTML=FL.map(f=>`<img src="img/${f.id}-s.webp" alt="">`).join(""); document.getElementById("cartGo").textContent=t("nav.cta"); cartbar.classList.toggle("off",!(pastHero && !inOrder)); return; }
+  document.getElementById("cartText").innerHTML=`${t("cart.box")(size.n)} · ${n}/${size.n}<b>${money(size.price)}</b>`;
+  document.getElementById("cartDots").innerHTML=FL.filter(f=>counts[f.id]).slice(0,5).map(f=>`<img src="img/${f.id}-s.webp" alt="">`).join("");
+  document.getElementById("cartGo").textContent=t("cart.checkout");
+  cartbar.classList.toggle("off",!(pastHero && (!inOrder || touched)));
+}
+function openCheckout(){
+  if(total()===0){ say(t("err.pick"),true); return; }
+  if(total()<size.n){ mixFill(); }
+  document.getElementById("coLines").innerHTML=`<div class="line"><span><b>${t("cart.box")(size.n)}</b></span><b>${money(size.price)}</b></div>`+
+    FL.filter(f=>counts[f.id]).map(f=>`<div class="line"><img src="img/${f.id}-s.webp" alt=""><span>${t("f."+f.id)[0]}</span><b>× ${counts[f.id]}</b></div>`).join("");
+  document.getElementById("coSum").textContent=money(size.price);
+  document.getElementById("payBtn").textContent=t("co.pay")(money(size.price));
+  document.getElementById("coStatus").textContent="";
+  giftPrev(); sheet.hidden=false; document.getElementById("o-name").focus();
+  if(window.gsap && !reduce) gsap.from("#checkout",{xPercent:100,duration:.5,ease:"power3.out"});
+}
+function mixFill(){ let i=0; while(total()<size.n){ counts[FL[i%FL.length].id]++; i++; } renderTray(); }
+function closeSheet(){ sheet.hidden=true; }
+function giftPrev(){ const v=document.getElementById("o-gift").value.trim(), p=document.getElementById("giftPrev"); p.textContent=v||t("form.giftph"); p.classList.toggle("empty",!v); }
+document.getElementById("o-gift").addEventListener("input",giftPrev);
+document.getElementById("sheetX").addEventListener("click",closeSheet);
+sheet.addEventListener("click",e=>{ if(e.target===sheet) closeSheet(); });
+document.getElementById("cartGo").addEventListener("click",()=>{ if(total()===0) goOrder(); else openCheckout(); });
+document.getElementById("toCheckout").addEventListener("click",()=>{ if(total()===0){ say(t("err.pick"),true); return; } touched=true; updateCart(); openCheckout(); });
+document.getElementById("checkout").addEventListener("submit",e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim(), cs=document.getElementById("coStatus");
+  if(!v("o-name")){ cs.textContent=t("err.name"); cs.className="status err"; document.getElementById("o-name").focus(); return; }
+  if(!v("o-contact")){ cs.textContent=t("err.contact"); cs.className="status err"; document.getElementById("o-contact").focus(); return; }
+  const way=document.getElementById("o-way"); const wayTxt=way.options[way.selectedIndex].textContent;
+  const lines=[t("sum.head"), t("sum.box")(size.n,money(size.price)), ...FL.filter(f=>counts[f.id]).map(f=>`• ${t("f."+f.id)[0]} × ${counts[f.id]}`), "",
+    `${t("sum.name")}: ${v("o-name")}`, `${t("sum.contact")}: ${v("o-contact")}`];
+  if(v("o-date")) lines.push(`${t("sum.date")}: ${v("o-date")}`);
+  lines.push(`${t("sum.way")}: ${wayTxt}`);
+  if(v("o-gift")) lines.push(`${t("sum.gift")}: ${v("o-gift")}`);
+  if(v("o-note")) lines.push(`${t("sum.note")}: ${v("o-note")}`);
+  summary.textContent=lines.join("\n"); copyStatus.textContent="";
+  closeSheet(); done.hidden=false; document.getElementById("doneX").focus();
+  playBox(document.getElementById("mini")); confetti();
+});
+document.getElementById("doneX").addEventListener("click",()=>{ done.hidden=true; });
+done.addEventListener("click",e=>{ if(e.target===done) done.hidden=true; });
+addEventListener("keydown",e=>{ if(e.key==="Escape"){ done.hidden=true; closeSheet(); } });
+document.getElementById("copy").addEventListener("click",()=>{
+  const txt=summary.textContent;
+  const manual=()=>{ const r=document.createRange(); r.selectNodeContents(summary); const s=getSelection(); s.removeAllRanges(); s.addRange(r); copyStatus.textContent=t("done.manual"); };
+  try{ navigator.clipboard.writeText(txt).then(()=>copyStatus.textContent=t("done.copied")).catch(manual); }catch(_){ manual(); }
+});
+
+/* ---- готові коробки ---- */
+const PRESET={6:["pistachio","caramel","oreo","milk","white","white"],12:null,24:null};
+function renderReady(){
+  document.getElementById("ready").innerHTML=SIZES.map((sz,i)=>{ const [name,desc]=t("r."+sz.n);
+    const show=["pistachio","white","caramel","milk","oreo","pistachio"];
+    return `<article class="rcard">${sz.n===12?`<span class="tag">${t("r.tag")}</span>`:""}
+      <div class="mini-row">${show.map(id=>`<img src="img/${id}-s.webp" alt="" loading="lazy">`).join("")}</div>
+      <h3>${name} · ${sz.n}</h3><p>${desc}</p>
+      <div class="buy"><b>${money(sz.price)}</b><div class="acts">
+        <button class="btn sm" type="button" data-buy="${i}">${t("r.buy")}</button>
+        <button class="btn ghost sm" type="button" data-custom="${i}">${t("r.custom")}</button></div></div>
+    </article>`; }).join("");
+}
+document.getElementById("ready").addEventListener("click",e=>{
+  const b=e.target.closest("[data-buy],[data-custom]"); if(!b) return;
+  const i=+(b.dataset.buy ?? b.dataset.custom); size=SIZES[i]; mode="mix"; mix();
+  if(size.n===6){ FL.forEach(f=>counts[f.id]=0); PRESET[6].forEach(id=>counts[id]++); }
+  renderBuilder(); touched=true; updateCart();
+  if(b.dataset.buy!==undefined) openCheckout(); else document.getElementById("sizes").scrollIntoView({behavior:"smooth",block:"start"});
+});
+/* ---- додати зі смаку ---- */
+document.getElementById("flavourList").addEventListener("click",e=>{
+  const b6=e.target.closest("[data-buy6]");
+  if(b6){ size=SIZES[0]; mode="one"; FL.forEach(f=>counts[f.id]=0); counts[b6.dataset.buy6]=6; renderBuilder(); touched=true; updateCart(); openCheckout(); return; }
+  const b=e.target.closest("[data-add]"); if(!b) return;
+  if(total()>=size.n){ const bigger=SIZES.find(x=>x.n>size.n); if(bigger){ size=bigger; sizesEl.querySelectorAll(".size").forEach(x=>x.setAttribute("aria-pressed",SIZES[+x.dataset.i]===size)); } else return; }
+  counts[b.dataset.add]++; touched=true; renderTray(); updateCart();
+  b.textContent=t("fl.added")(counts[b.dataset.add]);
+  if(window.gsap && !reduce){ const img=b.closest(".flavour").querySelector(".whole"); const r=img.getBoundingClientRect(), c=cartbar.getBoundingClientRect();
+    const fly=img.cloneNode(); Object.assign(fly.style,{position:"fixed",left:r.left+"px",top:r.top+"px",width:r.width+"px",zIndex:95,pointerEvents:"none",margin:0});
+    document.body.appendChild(fly);
+    gsap.to(fly,{left:c.left+20,top:c.top-10,width:40,rotate:360,duration:.8,ease:"power2.in",onComplete:()=>{ fly.remove(); gsap.fromTo(cartbar,{scale:1.08},{scale:1,duration:.4,ease:"back.out(3)"}); }}); }
+});
+
+/* ---- анімація коробки ---- */
+function boxTimeline(scene, opts={}){
+  const imgs=scene.querySelectorAll(".row img"), lid=scene.querySelector(".lid"),
+        rv=scene.querySelector(".rb-v"), rh=scene.querySelector(".rb-h"), bow=scene.querySelector(".bow"), glint=scene.querySelector(".glint");
+  const tl=gsap.timeline(opts);
+  tl.fromTo(imgs,{y:-260,opacity:0,rotate:()=>gsap.utils.random(-25,25)},{y:0,opacity:1,rotate:0,duration:.7,stagger:.12,ease:"bounce.out"})
+    .fromTo(lid,{yPercent:-160,opacity:0},{yPercent:0,opacity:1,duration:.8,ease:"power3.inOut"},"+=.15")
+    .fromTo(rv,{scaleY:0},{scaleY:1,duration:.45,ease:"power2.out"})
+    .fromTo(rh,{scaleX:0},{scaleX:1,duration:.45,ease:"power2.out"},"<.1");
+  if(bow) tl.fromTo(bow,{scale:0,rotate:-30},{scale:1,rotate:0,duration:.6,ease:"back.out(2.5)"});
+  if(glint) tl.fromTo(glint,{xPercent:-120},{xPercent:120,duration:.9,ease:"power2.inOut"});
+  return tl;
+}
+function playBox(scene){
+  if(!window.gsap || reduce){ staticBox(scene); return; }
+  boxTimeline(scene,{delay:.15});
+}
+function staticBox(scene){
+  scene.querySelector(".lid").style.opacity="1";
+  scene.querySelectorAll(".rb-v,.rb-h,.bow").forEach(e=>e.style.transform="none");
+}
+
+/* ---- конфетті-діаманти ---- */
+function confetti(){
+  if(reduce) return;
+  const c=document.createElement("canvas"); c.className="confetti"; document.body.appendChild(c);
+  const x=c.getContext("2d"), dpr=Math.min(2,devicePixelRatio||1);
+  c.width=innerWidth*dpr; c.height=innerHeight*dpr; x.scale(dpr,dpr);
+  const cols=["#E2AFB9","#F7EDE5","#B9707F","#D8C27E","#FFFFFF","#C9A36A"];
+  const P=Array.from({length:120},()=>({x:innerWidth/2,y:innerHeight/2.4,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,s:4+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[Math.random()*cols.length|0]}));
+  let f=0;(function tick(){ x.clearRect(0,0,innerWidth,innerHeight);
+    P.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.beginPath();x.moveTo(0,-p.s);x.lineTo(p.s*.6,0);x.lineTo(0,p.s);x.lineTo(-p.s*.6,0);x.closePath();x.fill();x.restore();});
+    if(++f<150) requestAnimationFrame(tick); else c.remove(); })();
+}
+
+/* ---- частинки інгредієнтів ---- */
+function rnd(a,b){ return a+Math.random()*(b-a); }
+function blob(n,r,j){ const pts=[]; for(let i=0;i<n;i++){ const a=i/n*6.283+rnd(-.25,.25), rr=r*rnd(1-j,1+j); pts.push([Math.cos(a)*rr,Math.sin(a)*rr]); } return "M"+pts.map(p=>p.map(v=>v.toFixed(1)).join(" ")).join(" L")+"Z"; }
+const KIND={
+ pistachio:[{c1:"#9BC062",c2:"#5E8B33",shape:()=>blob(7,14,.35),n:7},{c1:"#C9B48A",c2:"#8E6E46",shape:()=>blob(6,9,.3),n:2}],
+ caramel:[{c1:"#F0B467",c2:"#B8641F",shape:()=>"M0 -18 C10 -4 14 4 14 9 A14 14 0 0 1 -14 9 C-14 4 -10 -4 0 -18Z",n:5},{c1:"#FFFFFF",c2:"#E9E3DA",shape:()=>blob(4,5,.25),n:5}],
+ oreo:[{c1:"#3B302C",c2:"#151010",shape:()=>blob(8,12,.4),n:7},{c1:"#FFFFFF",c2:"#EDE6DE",shape:()=>blob(9,6,.2),n:3}],
+ milk:[{c1:"#8A5638",c2:"#4E2A19",shape:()=>"M-16 0 C-10 -10 10 -10 16 0 C10 -5 -10 -5 -16 0Z",n:6},{c1:"#FBF4E8",c2:"#E4D6C0",shape:()=>blob(5,8,.3),n:3}],
+ white:[{c1:"#FFF9EF",c2:"#E9DCC6",shape:()=>blob(5,13,.35),n:5},{c1:"#F48FB6",c2:"#C9467A",shape:()=>"M-7 -2 h14 a2 2 0 0 1 0 4 h-14 a2 2 0 0 1 0 -4Z",n:5}]
+};
+let bitId=0;
+function makeBits(){
+  document.querySelectorAll(".bits").forEach(box=>{
+    if(box.childElementCount) return;
+    const spec=KIND[box.dataset.kind]; let k=0; const total=spec.reduce((a,x)=>a+x.n,0);
+    spec.forEach(sp=>{ for(let i=0;i<sp.n;i++,k++){
+      const ang=(k/total)*6.283+rnd(-.3,.3), rad=rnd(.36,.49), far=Math.random()<.3, sc=far?rnd(.6,.9):rnd(1,1.7), id="g"+(bitId++);
+      const x=50+Math.cos(ang)*rad*100, y=50+Math.sin(ang)*rad*86;
+      const el=document.createElementNS("http://www.w3.org/2000/svg","svg");
+      el.setAttribute("viewBox","-20 -20 40 40"); el.setAttribute("width",40*sc); el.setAttribute("height",40*sc);
+      if(far) el.classList.add("far");
+      el.style.left=`calc(${x}% - ${20*sc}px)`; el.style.top=`calc(${y}% - ${20*sc}px)`; el.style.zIndex=far?0:3;
+      el.innerHTML=`<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${sp.c1}"/><stop offset="1" stop-color="${sp.c2}"/></linearGradient></defs><path d="${sp.shape()}" fill="url(#${id})" transform="rotate(${rnd(0,360).toFixed(0)})"/>`;
+      el.dataset.depth=far?.4:rnd(.8,1.6);
+      box.appendChild(el);
+    }});
+  });
+}
+/* ---- мерехтіння в героя ---- */
+function sparkles(){
+  const c=document.querySelector("canvas.sparkle"); if(!c||reduce) return;
+  const x=c.getContext("2d"); let W,H; const dpr=Math.min(2,devicePixelRatio||1);
+  const fit=()=>{ W=c.clientWidth; H=c.clientHeight; c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0); }; fit(); addEventListener("resize",fit);
+  const S=Array.from({length:16},()=>({x:Math.random(),y:Math.random(),p:Math.random()*6.28,s:3+Math.random()*6}));
+  (function tick(t){ x.clearRect(0,0,W,H);
+    S.forEach(s=>{ const a=Math.max(0,Math.sin(t/700+s.p)); if(a<.05) return; const r=s.s*a, px=s.x*W, py=s.y*H;
+      x.globalAlpha=a*.9; x.fillStyle="#FFFFFF"; x.beginPath(); x.moveTo(px,py-r*2); x.quadraticCurveTo(px,py,px+r*2,py); x.quadraticCurveTo(px,py,px,py+r*2); x.quadraticCurveTo(px,py,px-r*2,py); x.quadraticCurveTo(px,py,px,py-r*2); x.fill();
+      x.globalAlpha=a*.5; x.fillStyle="#F2A7C3"; x.beginPath(); x.arc(px,py,r*.5,0,6.28); x.fill(); });
+    requestAnimationFrame(tick); })(0);
+}
+
+/* ---- мова ---- */
+let splits=[];
+function setLang(l){
+  lang=l; try{ localStorage.setItem("pc-lang",l); }catch(_){}
+  splits.forEach(s=>s.revert()); splits=[];
+  document.querySelectorAll("[data-split-done]").forEach(e=>delete e.dataset.splitDone);
+  renderStatic(); renderFlavours(); makeBits(); renderBuilder(); renderReady(); updateCart();
+  if(window.ScrollTrigger){ bindFlavourMotion(); ScrollTrigger.refresh(); }
+}
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.lang!==lang) setLang(b.dataset.lang); }));
+document.documentElement.dataset.palette="framboise";
+
+window.__uc=()=>updateCart();
+/* ---- коробка відкривається ---- */
+const gscene=document.getElementById("scene"), bcta=document.getElementById("boxcta");
+let boxOpen=false, boxTl=null;
+function setBox(o){
+  boxOpen=o; gscene.classList.toggle("open",o); gscene.setAttribute("aria-expanded",o); bcta.classList.toggle("on",o);
+  const cap=gscene.querySelector(".cap"), imgs=[...gscene.querySelectorAll(".row img")];
+  if(window.gsap && !reduce){
+    if(boxTl){ if(boxTl.scrollTrigger) boxTl.scrollTrigger.kill(); boxTl.progress(1); boxTl=null; }
+    if(o){
+      gsap.timeline()
+        .to(cap,{yPercent:-62,rotate:-6,xPercent:-4,duration:.75,ease:"back.out(1.6)"})
+        .to(imgs,{"--jy":"-42%",duration:.35,ease:"power2.out",stagger:{each:.06,from:"center"}},"-=.45")
+        .to(imgs,{"--jy":"-6%",duration:.7,ease:"bounce.out",stagger:{each:.06,from:"center"}});
+      boxBurst();
+    } else {
+      gsap.timeline().to(imgs,{"--jy":"0%",duration:.3,ease:"power2.in"}).to(cap,{yPercent:0,rotate:0,xPercent:0,duration:.6,ease:"power3.inOut"},"<");
+    }
+  } else {
+    cap.style.transform=o?"translateY(-62%) rotate(-6deg)":"";
+  }
+}
+function boxBurst(){
+  const r=gscene.getBoundingClientRect(); const c=document.createElement("canvas"); c.className="confetti"; document.body.appendChild(c);
+  const x=c.getContext("2d"), dpr=Math.min(2,devicePixelRatio||1); c.width=innerWidth*dpr; c.height=innerHeight*dpr; x.scale(dpr,dpr);
+  const cols=["#E2AFB9","#F7EDE5","#D8C27E","#FFFFFF","#C9A36A"];
+  const P=Array.from({length:60},()=>({x:r.left+r.width*(.2+Math.random()*.6),y:r.top+r.height*.55,vx:(Math.random()-.5)*7,vy:-Math.random()*9-3,s:2+Math.random()*4,c:cols[Math.random()*cols.length|0],r:Math.random()*6}));
+  let f=0;(function tick(){ x.clearRect(0,0,innerWidth,innerHeight); P.forEach(p=>{p.vy+=.28;p.x+=p.vx;p.y+=p.vy;p.r+=.1;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.max(0,1-f/90);x.fillStyle=p.c;x.beginPath();x.moveTo(0,-p.s);x.lineTo(p.s*.6,0);x.lineTo(0,p.s);x.lineTo(-p.s*.6,0);x.fill();x.restore();}); if(++f<90) requestAnimationFrame(tick); else c.remove(); })();
+}
+gscene.addEventListener("click",()=>setBox(!boxOpen));
+gscene.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); setBox(!boxOpen); } });
+document.getElementById("bcClose").addEventListener("click",()=>setBox(false));
+document.getElementById("bcBuild").addEventListener("click",()=>{ goOrder(); });
+const vids=[...document.querySelectorAll("video")];
+if(reduce){ vids.forEach(v=>v.removeAttribute("autoplay")); }
+else if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target; if(e.isIntersecting){ if(v.preload==="none") v.preload="auto"; const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } else v.pause(); }),{rootMargin:"120px 0px",threshold:.15});
+  vids.forEach(v=>io.observe(v));
+}
+renderStatic(); renderFlavours(); makeBits(); renderBuilder(); renderReady(); updateCart();
+const topEl=document.getElementById("top");
+addEventListener("scroll",()=>{ topEl.classList.toggle("scrolled",scrollY>10); const ph=scrollY>innerHeight*.7; if(ph!==pastHero){ pastHero=ph; updateCart(); } },{passive:true});
+if("IntersectionObserver" in window){ new IntersectionObserver(es=>{ inOrder=es[0].isIntersecting; updateCart(); },{rootMargin:"-30% 0px -30% 0px"}).observe(document.getElementById("order")); }
+
+if(reduce || !window.gsap){ staticBox(document.getElementById("scene")); return; }
+gsap.registerPlugin(ScrollTrigger, ...(window.SplitText?[SplitText]:[]));
+if(window.Lenis){ const lenis=new Lenis({lerp:.1,anchors:{offset:-70}}); window.__lenis=lenis; lenis.on("scroll",ScrollTrigger.update); gsap.ticker.add(tt=>lenis.raf(tt*1000)); gsap.ticker.lagSmoothing(0); }
+sparkles();
+
+// стос
+const tw=gsap.utils.toArray(".tower img");
+gsap.from(tw,{y:-280,opacity:0,rotate:()=>gsap.utils.random(-16,16),duration:1.1,ease:"bounce.out",stagger:{each:.14,from:"end"}});
+tw.forEach((im,i)=>gsap.to(im,{y:"+=6",rotate:(i%2?1.2:-1.2),duration:2.4+i*.3,ease:"sine.inOut",yoyo:true,repeat:-1,delay:1.7+i*.1}));
+gsap.to(tw,{x:i=>[-120,90,-70,110,-40][i],rotate:i=>[-18,14,-8,20,-6][i],scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+const tower=document.querySelector(".tower");
+tower.addEventListener("pointermove",e=>{ const r=tower.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;
+  tw.forEach((im,i)=>gsap.to(im,{xPercent:dx*(8+i*3),yPercent:dy*(6+i*2),duration:.8,ease:"power3.out",overwrite:"auto"})); });
+
+// заголовки
+if(window.SplitText){ document.fonts.ready.then(()=>{
+  document.querySelectorAll(".split").forEach((h,k)=>{
+    const s=new SplitText(h,{type:"words"}); h.dataset.splitDone="1"; splits.push(s);
+    h.querySelectorAll("span.sheen").forEach(sp=>{ sp.querySelectorAll("div").forEach(d=>{ if(!d.querySelector("div")) d.classList.add("sheen"); }); sp.classList.remove("sheen"); sp.style.fontStyle="italic"; });
+    if(k===0) gsap.from(s.words,{yPercent:35,opacity:0,duration:1.1,ease:"expo.out",stagger:.07,delay:.15});
+    else gsap.from(s.words,{yPercent:35,opacity:0,duration:1,ease:"expo.out",stagger:.05,scrollTrigger:{trigger:h,start:"top bottom",once:true}});
+  });
+});}
+
+// смаки
+let flTriggers=[];
+function bindFlavourMotion(){
+  flTriggers.forEach(s=>s.kill()); flTriggers=[];
+  document.querySelectorAll(".flavour").forEach((el,i)=>{
+    const img=el.querySelector(".whole"), disc=el.querySelector(".disc"), stage=el.querySelector(".stage");
+    flTriggers.push(gsap.fromTo(img,{rotate:i%2?9:-9,y:50,scale:.9},{rotate:i%2?-3:3,y:-20,scale:1,ease:"none",scrollTrigger:{trigger:el,start:"top bottom",end:"bottom top",scrub:true}}).scrollTrigger);
+    flTriggers.push(gsap.fromTo(disc,{scale:.75},{scale:1.04,ease:"none",scrollTrigger:{trigger:el,start:"top bottom",end:"center center",scrub:true}}).scrollTrigger);
+    stage.addEventListener("pointermove",e=>{ const r=stage.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;
+      gsap.to(img,{rotationY:dx*24,rotationX:-dy*18,duration:.6,ease:"power3.out"}); });
+    stage.addEventListener("pointerleave",()=>gsap.to(img,{rotationY:0,rotationX:0,duration:1,ease:"elastic.out(1,.5)"}));
+    const bits=[...el.querySelectorAll(".bits svg")];
+    if(bits.length){
+      flTriggers.push(gsap.fromTo(bits,{x:(j,b)=>{const r=b.getBoundingClientRect(),s=stage.getBoundingClientRect();return ((s.left+s.width/2)-(r.left+r.width/2))*.85},y:(j,b)=>{const r=b.getBoundingClientRect(),s=stage.getBoundingClientRect();return ((s.top+s.height/2)-(r.top+r.height/2))*.85},scale:.2,opacity:0,rotate:()=>rnd(-180,180)},
+        {x:0,y:0,scale:1,opacity:1,rotate:0,ease:"power2.out",stagger:.02,scrollTrigger:{trigger:el,start:"top 85%",end:"top 25%",scrub:.8}}).scrollTrigger);
+      flTriggers.push(gsap.to(bits,{y:(j,b)=>-60*b.dataset.depth,ease:"none",scrollTrigger:{trigger:el,start:"center center",end:"bottom top",scrub:true}}).scrollTrigger);
+      stage.addEventListener("pointermove",e=>{ const r=stage.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;
+        bits.forEach(b=>gsap.to(b,{xPercent:-dx*60*b.dataset.depth,yPercent:-dy*60*b.dataset.depth,duration:.9,ease:"power3.out",overwrite:"auto"})); });
+    }
+  });
+}
+bindFlavourMotion();
+
+// коробка: прокрутка складає її
+const scene=document.getElementById("scene");
+boxTl=boxTimeline(scene,{scrollTrigger:{trigger:scene,start:"top 80%",end:"center 55%",scrub:.6}});
+
+// магнітні кнопки і нахил карток
+if(matchMedia("(hover:hover)").matches){
+  document.addEventListener("pointermove",e=>{ const b=e.target.closest(".btn:not(.paybtn)"); if(!b) return; const r=b.getBoundingClientRect();
+    gsap.to(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35,duration:.4,ease:"power3.out"}); });
+  document.addEventListener("pointerout",e=>{ const b=e.target.closest&&e.target.closest(".btn"); if(b && !b.contains(e.relatedTarget)) gsap.to(b,{x:0,y:0,duration:.7,ease:"elastic.out(1,.4)"}); });
+  document.addEventListener("pointermove",e=>{ const c=e.target.closest(".rcard,.occ .card"); if(!c) return; const r=c.getBoundingClientRect();
+    gsap.to(c,{rotationY:((e.clientX-r.left)/r.width-.5)*8,rotationX:-((e.clientY-r.top)/r.height-.5)*8,transformPerspective:900,duration:.5,ease:"power3.out"}); });
+  document.addEventListener("pointerout",e=>{ const c=e.target.closest&&e.target.closest(".rcard,.occ .card"); if(c && !c.contains(e.relatedTarget)) gsap.to(c,{rotationY:0,rotationX:0,duration:.8,ease:"power3.out"}); });
+}
+// відео з'являються з-під маски
+gsap.utils.toArray(".reel .frame").forEach((f,i)=>{ gsap.fromTo(f,{clipPath:"inset(18% 10% 18% 10% round 18px)",scale:.94},{clipPath:"inset(0% 0% 0% 0% round 18px)",scale:1,ease:"none",scrollTrigger:{trigger:f,start:"top 95%",end:"top 45%",scrub:.6}}); });
+
+// фінальні макарони кружляють
+gsap.utils.toArray(".final .orbit img").forEach((im,i)=>gsap.to(im,{y:i%2?-30:30,rotate:i%2?14:-14,ease:"none",scrollTrigger:{trigger:".final",start:"top bottom",end:"bottom top",scrub:true}}));
+gsap.utils.toArray(".occ .card").forEach((c,i)=>gsap.from(c,{y:40,duration:.8,ease:"power3.out",delay:i*.08,scrollTrigger:{trigger:c,start:"top bottom",once:true}}));
+})();
+</script>
