@@ -254,9 +254,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .scene .lid .rb-v{position:absolute;top:0;bottom:0;left:50%;width:5%;translate:-50% 0;background:linear-gradient(90deg,var(--ribbon-deep),var(--ribbon) 30%,#FFE6F0 50%,var(--ribbon) 70%,var(--ribbon-deep));transform-origin:top;transform:scaleY(0)}
 .scene .lid .rb-h{position:absolute;left:0;right:0;top:50%;height:22%;translate:0 -50%;background:linear-gradient(180deg,var(--ribbon-deep),var(--ribbon) 30%,#FFE6F0 50%,var(--ribbon) 70%,var(--ribbon-deep));transform-origin:left;transform:scaleX(0)}
 .scene .bow{position:absolute;left:50%;top:33%;width:15%;translate:-50% 0;transform:scale(0);z-index:3}
-.scene#scene{cursor:pointer;-webkit-tap-highlight-color:transparent;outline-offset:8px}
+.scene#scene{margin-top:clamp(70px,11vw,150px);cursor:pointer;-webkit-tap-highlight-color:transparent;outline-offset:8px}
 .scene .cap{position:absolute;inset:0;pointer-events:none;transform-origin:50% 100%}
-.scene .row img{translate:0 var(--jy,0%)}
+.scene .row img{transform-origin:50% 100%;position:relative}
 .taphint{position:absolute;left:50%;bottom:-16%;translate:-50% 0;z-index:5;font:600 12.5px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:#2E1D19;background:#F7EDE5;padding:9px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);animation:hint 2.2s ease-in-out infinite;transition:opacity .3s}
 .taphint::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ribbon-deep);margin-right:8px;vertical-align:1px;box-shadow:0 0 0 0 rgba(226,175,185,.8);animation:ping 1.6s ease-out infinite}
 @keyframes hint{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
@@ -822,7 +822,7 @@ function renderStatic(){
 
 /* ---- конструктор ---- */
 let size = SIZES[0]; let mode="one";
-const counts = Object.fromEntries(FL.map(f=>[f.id,0]));
+const counts = Object.fromEntries(FL.map(f=>[f.id,0])); counts.pistachio=6;
 const sizesEl=document.getElementById("sizes"), tray=document.getElementById("tray"), picker=document.getElementById("picker");
 const total=()=>Object.values(counts).reduce((a,b)=>a+b,0);
 function mix(){ FL.forEach(f=>counts[f.id]=0); for(let i=0;i<size.n;i++) counts[FL[i%FL.length].id]++; }
@@ -887,7 +887,7 @@ let touched=false, pastHero=false, inOrder=false;
 function goOrder(){ const el=document.getElementById("order"); if(window.__lenis) window.__lenis.scrollTo(el,{offset:-70}); else el.scrollIntoView({behavior:"smooth"}); }
 function updateCart(){
   const n=total();
-  if(n===0){ document.getElementById("cartText").innerHTML=`${t("cart.from")(money(SIZES[0].price))}`; document.getElementById("cartDots").innerHTML=FL.map(f=>`<img src="img/${f.id}-s.webp" alt="">`).join(""); document.getElementById("cartGo").textContent=t("nav.cta"); cartbar.classList.toggle("off",!(pastHero && !inOrder)); return; }
+  if(n===0 || !touched){ document.getElementById("cartText").innerHTML=`${t("cart.from")(money(SIZES[0].price))}`; document.getElementById("cartDots").innerHTML=FL.map(f=>`<img src="img/${f.id}-s.webp" alt="">`).join(""); document.getElementById("cartGo").textContent=t("nav.cta"); cartbar.classList.toggle("off",!(pastHero && !inOrder)); return; }
   document.getElementById("cartText").innerHTML=`${t("cart.box")(size.n)} · ${n}/${size.n}<b>${money(size.price)}</b>`;
   document.getElementById("cartDots").innerHTML=FL.filter(f=>counts[f.id]).slice(0,5).map(f=>`<img src="img/${f.id}-s.webp" alt="">`).join("");
   document.getElementById("cartGo").textContent=t("cart.checkout");
@@ -910,7 +910,7 @@ function giftPrev(){ const v=document.getElementById("o-gift").value.trim(), p=d
 document.getElementById("o-gift").addEventListener("input",giftPrev);
 document.getElementById("sheetX").addEventListener("click",closeSheet);
 sheet.addEventListener("click",e=>{ if(e.target===sheet) closeSheet(); });
-document.getElementById("cartGo").addEventListener("click",()=>{ if(total()===0) goOrder(); else openCheckout(); });
+document.getElementById("cartGo").addEventListener("click",()=>{ if(total()===0||!touched) goOrder(); else openCheckout(); });
 document.getElementById("toCheckout").addEventListener("click",()=>{ if(total()===0){ say(t("err.pick"),true); return; } touched=true; updateCart(); openCheckout(); });
 document.getElementById("checkout").addEventListener("submit",e=>{
   e.preventDefault();
@@ -1070,15 +1070,18 @@ function setBox(o){
     if(boxTl){ if(boxTl.scrollTrigger) boxTl.scrollTrigger.kill(); boxTl.progress(1); boxTl=null; }
     if(o){
       gsap.timeline()
-        .to(cap,{yPercent:-62,rotate:-6,xPercent:-4,duration:.75,ease:"back.out(1.6)"})
-        .to(imgs,{"--jy":"-42%",duration:.35,ease:"power2.out",stagger:{each:.06,from:"center"}},"-=.45")
-        .to(imgs,{"--jy":"-6%",duration:.7,ease:"bounce.out",stagger:{each:.06,from:"center"}});
+        .to(cap,{yPercent:-70,xPercent:30,rotate:9,duration:.6,ease:"power3.in"})
+        .to(cap,{opacity:0,duration:.25},"-=.2")
+        .set(imgs,{zIndex:k=>[1,2,3,3,2,1][k]},"<")
+        .to(imgs,{yPercent:k=>[-95,-125,-150,-150,-125,-95][k],xPercent:k=>[-14,-8,-3,3,8,14][k],scale:1.32,rotate:k=>[-10,-6,-2,2,6,10][k],duration:.8,ease:"back.out(1.7)",stagger:{each:.05,from:"center"}},"-=.35");
       boxBurst();
     } else {
-      gsap.timeline().to(imgs,{"--jy":"0%",duration:.3,ease:"power2.in"}).to(cap,{yPercent:0,rotate:0,xPercent:0,duration:.6,ease:"power3.inOut"},"<");
+      gsap.timeline().to(imgs,{yPercent:0,xPercent:0,scale:1,rotate:0,duration:.55,ease:"power3.inOut",stagger:{each:.04,from:"edges"}}).set(imgs,{zIndex:"auto"})
+        .fromTo(cap,{yPercent:-70,xPercent:0,rotate:0,opacity:0},{yPercent:0,opacity:1,duration:.6,ease:"power3.out"},"-=.15");
     }
   } else {
-    cap.style.transform=o?"translateY(-62%) rotate(-6deg)":"";
+    cap.style.opacity=o?"0":"1";
+    imgs.forEach((im,k)=>{ im.style.transform=o?`translateY(${[-95,-125,-150,-150,-125,-95][k]}%) scale(1.32)`:""; });
   }
 }
 function boxBurst(){
