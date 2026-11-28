@@ -206,7 +206,7 @@ canvas.sparkle{position:absolute;inset:0;width:100%;height:100%;pointer-events:n
 .sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:420px){.sheet .two{grid-template-columns:1fr}}
 .paybtn{width:100%;justify-content:center;font-size:16px;padding:18px}
-.payicons{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.payicons{text-align:center;font-size:13px;line-height:1.45;color:var(--muted);margin:0}
 .payicons span{border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--paper)}
 .x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:18px;cursor:pointer}
 /* вибір палітри (для власника) */
@@ -650,7 +650,7 @@ footer .copy{grid-column:1/-1;font-size:13px;color:#D9C6BA;border-top:1px solid 
     <label for="o-note"><span data-t="form.note"></span><textarea id="o-note" name="note"></textarea></label>
     <div class="total"><span><span data-t="form.total"></span><small data-t="form.tax"></small></span><b id="coSum"></b></div>
     <button class="btn paybtn" type="submit" id="payBtn"></button>
-    <div class="payicons"><span>Visa</span><span>Mastercard</span><span>Amex</span><span>Apple Pay</span><span>Google Pay</span></div>
+    <p class="payicons" data-t="co.note"></p>
     <p class="status" id="coStatus" role="status"></p>
   </form>
 </div>
@@ -730,15 +730,15 @@ en:{
  "r.3":["Trio","Three flavours to taste. A small treat or a sweet little gift."],
  "r.tag":"Bestseller","r.buy":"Buy now","r.custom":"Customise",
  "cart.checkout":"Checkout","cart.box":(n)=>n===1?"1 macaron":`Box of ${n}`,
- "co.title":"Checkout","co.pay":(p)=>`Pay ${p}`,
- "co.note":"Secure card and Apple Pay / Google Pay checkout (Stripe) connects here at launch. For now, send the order by text message or on Instagram.",
+ "co.title":"Your order","co.pay":(p)=>`Send order request · ${p}`,
+ "co.note":"No online payment. Ira will contact you to confirm the date, pickup or delivery, and how to pay.",
 
  "order.mix":"Even assortment","order.fill":(a,b)=>`${a} of ${b} placed`,"order.full":"The box is full. Remove a flavour or choose a larger box.",
  "s3":"to taste","s6":"most popular","s12":"best value","pcs":"pcs","pc":"pc",
  "form.title":"Your details","form.name":"Name","form.contact":"E-mail or phone","form.date":"Date needed","form.way":"Pickup or delivery","form.pickup":"Pickup","form.delivery":"Delivery",
  "form.note":"Notes: delivery address, allergies","form.gift":"Gift card message (optional)","form.giftph":"Your words will appear here","form.total":"Total","form.tax":"taxes included","form.submit":"Send request",
  "err.box":(t,n)=>`Your box has ${t} of ${n}. Add ${n-t} more or tap “Even assortment”.`,"err.name":"Please add your name.","err.contact":"Please add an e-mail or phone so we can confirm.",
- "done.title":"Your box is ready","done.lead":"Secure online payment connects here at launch. For now, send the order by text message or on Instagram, and we will confirm the date, pickup or delivery.","done.ig":"Send on Instagram","done.sms":"Send by text message","where.made":"Handmade in","where.at":"Available at","where.order":"Orders & questions","where.sms":"Text messages preferred","foot.sms":"Send a text message","final.call":"Call","tax.all":"All prices include taxes","done.copy":"Copy request","done.copied":"Copied. Paste it into your message.","done.manual":"Select the text above and copy it.",
+ "done.title":"One last step","done.lead":"Tap “Send by text message”: your order is already written in the message. Ira will reply to confirm the date, pickup or delivery, and payment.","done.ig":"Send on Instagram","done.sms":"Send by text message","where.made":"Handmade in","where.at":"Available at","where.order":"Orders & questions","where.sms":"Text messages preferred","foot.sms":"Send a text message","final.call":"Call","tax.all":"All prices include taxes","done.copy":"Copy request","done.copied":"Copied. Paste it into your message.","done.manual":"Select the text above and copy it.",
  "sum.head":"Order request — Ira Macarons","sum.box":(n,p)=>`Box of ${n} — ${p}`,"sum.name":"Name","sum.contact":"Contact","sum.date":"Date","sum.way":"Pickup / delivery","sum.note":"Notes","sum.gift":"Card",
  "occ.eyebrow":"Occasions","occ.title":"A box for every reason",
  "occ.1":"Birthdays","occ.1p":"A bright box instead of a cake, or next to it. Add a card with your wishes.",
@@ -786,15 +786,15 @@ fr:{
  "r.3":["Trio","Trois saveurs à goûter. Une petite douceur ou un joli cadeau."],
  "r.tag":"Le plus vendu","r.buy":"Acheter","r.custom":"Personnaliser",
  "cart.checkout":"Commander","cart.box":(n)=>n===1?"1 macaron":`Coffret de ${n}`,
- "co.title":"Commande","co.pay":(p)=>`Payer ${p}`,
- "co.note":"Le paiement sécurisé par carte, Apple Pay et Google Pay (Stripe) se branche ici au lancement. Pour l’instant, envoyez la commande par texto ou sur Instagram.",
+ "co.title":"Votre commande","co.pay":(p)=>`Envoyer la demande · ${p}`,
+ "co.note":"Aucun paiement en ligne. Ira vous contactera pour confirmer la date, le ramassage ou la livraison, et le mode de paiement.",
 
  "order.mix":"Assortiment égal","order.fill":(a,b)=>`${a} sur ${b} placés`,"order.full":"Le coffret est plein. Retirez une saveur ou choisissez un coffret plus grand.",
  "s3":"pour goûter","s6":"le plus demandé","s12":"meilleur prix","pcs":"pcs","pc":"pc",
  "form.title":"Vos coordonnées","form.name":"Nom","form.contact":"Courriel ou téléphone","form.date":"Date souhaitée","form.way":"Ramassage ou livraison","form.pickup":"Ramassage","form.delivery":"Livraison",
  "form.note":"Notes : adresse de livraison, allergies","form.gift":"Message de la carte (facultatif)","form.giftph":"Vos mots apparaîtront ici","form.total":"Total","form.tax":"taxes incluses","form.submit":"Envoyer la demande",
  "err.box":(t,n)=>`Votre coffret contient ${t} sur ${n}. Ajoutez-en ${n-t} ou touchez « Assortiment égal ».`,"err.name":"Veuillez indiquer votre nom.","err.contact":"Veuillez indiquer un courriel ou un téléphone pour la confirmation.",
- "done.title":"Votre coffret est prêt","done.lead":"Le paiement en ligne sécurisé se branche ici au lancement. Pour l’instant, envoyez la commande par texto ou sur Instagram : nous confirmerons la date, le ramassage ou la livraison.","done.ig":"Envoyer sur Instagram","done.sms":"Envoyer par texto","where.made":"Fait main à","where.at":"Disponibles chez","where.order":"Commandes et questions","where.sms":"Par texto de préférence","foot.sms":"Envoyer un texto","final.call":"Appeler","tax.all":"Tous les prix incluent les taxes","done.copy":"Copier la demande","done.copied":"Copié. Collez-le dans votre message.","done.manual":"Sélectionnez le texte ci-dessus et copiez-le.",
+ "done.title":"Dernière étape","done.lead":"Touchez « Envoyer par texto » : votre commande est déjà écrite dans le message. Ira vous répondra pour confirmer la date, le ramassage ou la livraison, et le paiement.","done.ig":"Envoyer sur Instagram","done.sms":"Envoyer par texto","where.made":"Fait main à","where.at":"Disponibles chez","where.order":"Commandes et questions","where.sms":"Par texto de préférence","foot.sms":"Envoyer un texto","final.call":"Appeler","tax.all":"Tous les prix incluent les taxes","done.copy":"Copier la demande","done.copied":"Copié. Collez-le dans votre message.","done.manual":"Sélectionnez le texte ci-dessus et copiez-le.",
  "sum.head":"Demande de commande — Ira Macarons","sum.box":(n,p)=>`Coffret de ${n} — ${p}`,"sum.name":"Nom","sum.contact":"Contact","sum.date":"Date","sum.way":"Ramassage / livraison","sum.note":"Notes","sum.gift":"Carte",
  "occ.eyebrow":"Occasions","occ.title":"Un coffret pour chaque occasion",
  "occ.1":"Anniversaires","occ.1p":"Un coffret coloré à la place du gâteau, ou à côté. Ajoutez une carte avec vos vœux.",
