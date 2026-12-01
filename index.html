@@ -136,6 +136,17 @@ canvas.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-
 @media (max-width:1100px){.final .sprig{display:none}}
 @keyframes sway{0%,100%{rotate:0deg}50%{rotate:2.2deg}}
 @media (max-width:700px){.final .sprig{display:none}}
+.tray{position:relative}
+.tray .sprig.c{left:-6%;top:-11%;width:min(190px,34%);z-index:3;transform:rotate(-6deg);animation:none}
+.tray .sprig.d{right:-5%;top:-10%;width:min(150px,27%);z-index:3;transform:scaleX(-1) rotate(-10deg);animation:none}
+.bauble{position:absolute;z-index:3;pointer-events:none;transform-origin:50% 0;animation:swing 5s ease-in-out infinite;filter:drop-shadow(0 6px 6px rgba(var(--sh),.28))}
+.tray .bauble.b1{left:9%;top:-2px;width:26px}
+.tray .bauble.b2{right:4%;top:-2px;width:20px;animation-duration:6.2s;animation-delay:-2s}
+@keyframes swing{0%,100%{rotate:-4deg}50%{rotate:4deg}}
+.sheet .panel .head h3{display:flex;align-items:center;gap:10px}
+.sheet .panel .head .sprig{position:static;width:64px;animation:none;transform:rotate(-8deg);filter:none}
+@media (prefers-reduced-motion:reduce){.bauble{animation:none}}
+@media (max-width:900px){.tray .sprig.c{top:-30px;left:-18px;width:104px}.tray .bauble.b1{left:5%}}
 canvas.sparkle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.tower{max-width:340px;order:-1}}
 
@@ -1198,7 +1209,15 @@ function sprigSVG(cls){
     <g fill="#9E2F4D"><circle cx="66" cy="134" r="8"/><circle cx="82" cy="140" r="6.5"/><circle cx="72" cy="150" r="7"/></g>
     <g fill="#fff" opacity=".6"><circle cx="63.5" cy="131" r="2.2"/><circle cx="69.5" cy="147" r="1.8"/><circle cx="80" cy="137.5" r="1.6"/></g></svg>`;
 }
+function baubleSVG(cls,len,col){
+  return `<svg class="bauble ${cls}" viewBox="0 0 26 ${len+30}" aria-hidden="true"><defs><radialGradient id="bb${cls}" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="${col[0]}"/><stop offset="1" stop-color="${col[1]}"/></radialGradient></defs>
+    <path d="M13 0V${len}" stroke="#B0883F" stroke-width="1"/><rect x="10" y="${len}" width="6" height="4" rx="1" fill="#C9A45A"/><circle cx="13" cy="${len+15}" r="11" fill="url(#bb${cls})"/></svg>`;
+}
 function winter(){
+  const tray=document.querySelector(".tray");
+  if(tray) tray.insertAdjacentHTML("beforeend",sprigSVG("c")+baubleSVG("b1",34,["#E3C47C","#8C6A2F"])+baubleSVG("b2",22,["#C24A6A","#6E1F36"]));
+  const coh=document.getElementById("co-h");
+  if(coh) coh.insertAdjacentHTML("beforeend",sprigSVG("e"));
   document.querySelector(".tower").insertAdjacentHTML("beforeend",sprigSVG("a")+sprigSVG("b"));
   document.querySelector(".final").insertAdjacentHTML("afterbegin",sprigSVG("a")+sprigSVG("b"));
   if(reduce) return;
@@ -1206,17 +1225,17 @@ function winter(){
   const x=c.getContext("2d"); let W,H,dpr;
   const size=()=>{ dpr=Math.min(1.5,devicePixelRatio||1); W=innerWidth; H=innerHeight; c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0); };
   size(); addEventListener("resize",size);
-  const N=innerWidth<700?16:32;
-  const F=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H,r:1.2+Math.random()*2.6,v:.25+Math.random()*.55,ph:Math.random()*6.28,o:.55+Math.random()*.35}));
+  const N=innerWidth<700?20:36;
+  const F=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H,r:1.6+Math.random()*2.8,v:.25+Math.random()*.55,ph:Math.random()*6.28,o:.7+Math.random()*.3}));
   let last=0;
   (function tick(ts){
     requestAnimationFrame(tick); if(document.hidden || ts-last<30) return; last=ts;
     x.clearRect(0,0,W,H);
     for(const f of F){
       f.y+=f.v; f.ph+=.012; f.x+=Math.sin(f.ph)*.35; if(f.y>H+6){ f.y=-6; f.x=Math.random()*W; }
-      x.globalAlpha=f.o; x.shadowColor="rgba(90,55,45,.35)"; x.shadowBlur=3;
-      if(f.r>3.1){ x.strokeStyle="#fff"; x.lineWidth=1.1; x.beginPath(); for(let k=0;k<3;k++){ const a=k*Math.PI/3+f.ph*.3; x.moveTo(f.x-Math.cos(a)*f.r*1.6,f.y-Math.sin(a)*f.r*1.6); x.lineTo(f.x+Math.cos(a)*f.r*1.6,f.y+Math.sin(a)*f.r*1.6); } x.stroke(); }
-      else { x.fillStyle="#fff"; x.beginPath(); x.arc(f.x,f.y,f.r,0,6.283); x.fill(); }
+      x.globalAlpha=f.o; x.shadowColor="rgba(110,70,60,.55)"; x.shadowBlur=5;
+      if(f.r>3.2){ x.strokeStyle="#fff"; x.lineWidth=1.5; x.beginPath(); for(let k=0;k<3;k++){ const a=k*Math.PI/3+f.ph*.3; x.moveTo(f.x-Math.cos(a)*f.r*1.6,f.y-Math.sin(a)*f.r*1.6); x.lineTo(f.x+Math.cos(a)*f.r*1.6,f.y+Math.sin(a)*f.r*1.6); } x.stroke(); }
+      else { x.fillStyle="#fff"; x.strokeStyle="rgba(150,115,105,.45)"; x.lineWidth=.8; x.beginPath(); x.arc(f.x,f.y,f.r,0,6.283); x.fill(); x.stroke(); }
     }
   })(0);
 }
