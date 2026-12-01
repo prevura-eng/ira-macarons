@@ -238,6 +238,29 @@ canvas.sparkle{position:absolute;inset:0;width:100%;height:100%;pointer-events:n
 /* оформлення */
 .sheet{position:fixed;inset:0;z-index:85;display:flex;justify-content:flex-end;background:rgba(var(--sh),.35);backdrop-filter:blur(4px)}
 .sheet[hidden]{display:none}
+.sheet .two>label{min-width:0}.sheet input,.sheet select{min-width:0;max-width:100%}
+@media (max-width:560px){.sheet .two{grid-template-columns:1fr}}
+.sheet input[type=date]{-webkit-appearance:none;appearance:none;min-height:48px;display:block}
+.cbox{display:grid;gap:10px;padding:2px 0 14px;border-bottom:1px solid var(--line)}
+.cbox:last-child{border-bottom:0;padding-bottom:2px}
+.cbox .ch{display:flex;align-items:center;gap:10px}
+.cbox .ch b:first-child{flex:1}
+.cbox .ch .pr{font-weight:600;font-variant-numeric:tabular-nums}
+.cbox .rm{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--ground);color:var(--muted);font-size:16px;line-height:1;cursor:pointer;flex:none}
+.cbox .rm:hover{color:var(--pink);border-color:var(--pink)}
+.cbox .cf{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13.5px;color:var(--muted)}
+.cbox .cf span{display:inline-flex;align-items:center;gap:6px}
+.cbox .cf img{width:30px}
+.cempty{margin:0;color:var(--muted);text-align:center;padding:10px 0}
+.addmore{font:600 14.5px/1 var(--f-body);color:var(--ink);background:transparent;border:1.5px dashed var(--line);border-radius:14px;padding:15px;cursor:pointer;width:100%}
+.addmore:hover{border-color:var(--pink);color:var(--pink)}
+#checkout.is-empty .two,#checkout.is-empty>label,#checkout.is-empty .fortune,#checkout.is-empty .cofoot{display:none}
+#checkout.is-empty .addmore{border-style:solid;background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(86px + env(safe-area-inset-bottom,0px));z-index:68;width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);color:var(--pink);display:grid;place-items:center;cursor:pointer;padding:0;box-shadow:0 12px 26px -12px rgba(var(--sh),.5);opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop svg{width:28px;height:28px}
+@media (min-width:1000px){.totop{right:28px;bottom:100px}}
+.flavour .stage{cursor:pointer}
 .sheet .panel{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .cofoot{position:sticky;bottom:calc(-28px - env(safe-area-inset-bottom,0px));margin:4px -22px calc(-28px - env(safe-area-inset-bottom,0px));padding:14px 22px calc(16px + env(safe-area-inset-bottom,0px));background:var(--ground);border-top:1px solid var(--line);display:grid;gap:10px;box-shadow:0 -14px 24px -18px rgba(var(--sh),.45);z-index:2}
 .cofoot .total{padding-top:0;border-top:0}
@@ -629,7 +652,7 @@ footer .copy{grid-column:1/-1;font-size:13px;color:#D9C6BA;border-top:1px solid 
         <div class="picker" id="picker"></div>
         <div class="order">
           <div class="total"><span><span data-t="form.total"></span><small data-t="form.tax"></small></span><b id="sum"></b></div>
-          <button class="btn paybtn" type="button" id="toCheckout" data-t="cart.checkout"></button>
+          <button class="btn paybtn" type="button" id="toCheckout" data-t="cart.add"></button>
           <p class="status" id="status" role="status"></p>
         </div>
       </div>
@@ -692,6 +715,7 @@ footer .copy{grid-column:1/-1;font-size:13px;color:#D9C6BA;border-top:1px solid 
   </div>
 </footer>
 
+<button class="totop" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l-6 6M16 4l6 6M16 4v8" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 19.2c0-3.6 4.2-5.6 9.5-5.6s9.5 2 9.5 5.6z" fill="currentColor"/><rect x="6" y="20.3" width="20" height="2.4" rx="1.2" fill="currentColor" opacity=".45"/><path d="M6.5 23.8h19c0 3.2-4.2 4.6-9.5 4.6s-9.5-1.4-9.5-4.6z" fill="currentColor"/></svg></button>
 <div class="cartbar off" id="cartbar" role="region" aria-label="Cart">
   <div class="dots" id="cartDots"></div>
   <div class="ct" id="cartText"></div>
@@ -702,6 +726,7 @@ footer .copy{grid-column:1/-1;font-size:13px;color:#D9C6BA;border-top:1px solid 
   <form class="panel" id="checkout" novalidate role="dialog" aria-modal="true" aria-labelledby="co-h">
     <div class="head"><h3 id="co-h" data-t="co.title"></h3><button class="x" type="button" id="sheetX" aria-label="Close">×</button></div>
     <div class="lines" id="coLines"></div>
+    <button type="button" class="addmore" id="addMore"></button>
     <div class="fortune" id="fortune" hidden><div class="ft-tree" id="ftTree"></div><div class="ft-body"><small data-t="ft.eyebrow"></small><p id="ftText"></p><button type="button" class="link" id="ftMore" data-t="ft.more"></button></div></div>
     <div class="two">
       <label for="o-name"><span data-t="form.name"></span><input id="o-name" name="name" autocomplete="name"></label>
@@ -801,6 +826,7 @@ en:{
  "r.tag":"Bestseller","r.buy":"Buy now","r.custom":"Customise",
  "cart.checkout":"Checkout","cart.box":(n)=>n===1?"1 macaron":`Box of ${n}`,
  "ft.eyebrow":"Your holiday fortune","ft.more":"Another one ↻","ft.list":["A sweet surprise is on its way to you this winter.","Someone is thinking of you with a warm smile.","The new year will bring you more joy than you expect.","Your kindness will come back to you twice as sweet.","A cozy evening and good news are coming your way.","This year, say yes to the little pleasures.","A wish you made quietly is about to come true.","Luck follows generous hearts: share something sweet.","Snowy days ahead, warm moments guaranteed.","Good friends and good news will find you this season.","The best gift this year will be the one you didn’t expect.","Your next adventure begins with a small step and a big smile."],
+ "cart.add":"Add to cart","cart.added":"Added to cart ✓","cart.finish":"Finish box","cart.boxes":(k)=>k===1?"1 box":`${k} boxes`,"co.more":"+ Add another box","co.build":"Build a box","co.remove":"Remove","co.empty":"Your cart is empty.","sum.total":"Total","top":"Back to top",
  "co.title":"Your order","co.pay":(p)=>`Send order request · ${p}`,
  "co.note":"No online payment. Ira will contact you to confirm the date, pickup time and how to pay.",
 
@@ -858,6 +884,7 @@ fr:{
  "r.tag":"Le plus vendu","r.buy":"Acheter","r.custom":"Personnaliser",
  "cart.checkout":"Commander","cart.box":(n)=>n===1?"1 macaron":`Coffret de ${n}`,
  "ft.eyebrow":"Votre prédiction des fêtes","ft.more":"Une autre ↻","ft.list":["Une douce surprise vous attend cet hiver.","Quelqu’un pense à vous avec un grand sourire.","La nouvelle année vous apportera plus de joie que prévu.","Votre gentillesse vous reviendra deux fois plus douce.","Une soirée douillette et une bonne nouvelle arrivent bientôt.","Cette année, dites oui aux petits plaisirs.","Un vœu fait en secret est sur le point de se réaliser.","La chance suit les cœurs généreux : partagez une douceur.","Des jours de neige, des moments chaleureux garantis.","Bons amis et bonnes nouvelles vous trouveront cette saison.","Le plus beau cadeau de l’année sera celui que vous n’attendiez pas.","Votre prochaine aventure commence par un petit pas et un grand sourire."],
+ "cart.add":"Ajouter au panier","cart.added":"Ajouté au panier ✓","cart.finish":"Terminer le coffret","cart.boxes":(k)=>k===1?"1 coffret":`${k} coffrets`,"co.more":"+ Ajouter un autre coffret","co.build":"Composer un coffret","co.remove":"Retirer","co.empty":"Votre panier est vide.","sum.total":"Total","top":"Haut de page",
  "co.title":"Votre commande","co.pay":(p)=>`Envoyer la demande · ${p}`,
  "co.note":"Aucun paiement en ligne. Ira vous contactera pour confirmer la date, l’heure de ramassage et le mode de paiement.",
 
@@ -923,6 +950,7 @@ function renderFlavours(){
   flHost.querySelectorAll(".flavour").forEach(el=>{
     const st=el.querySelector(".stage"), b=el.querySelector(".peek");
     b.addEventListener("click",()=>{ const o=st.classList.toggle("open"); b.setAttribute("aria-pressed",o); b.textContent=o?t("fl.whole"):t("fl.inside"); });
+    st.addEventListener("click",()=>b.click());
   });
 }
 function renderStatic(){
@@ -978,7 +1006,7 @@ function say(msg,err){ status.textContent=msg||""; status.classList.toggle("err"
 sizesEl.addEventListener("click",e=>{
   const b=e.target.closest(".size"); if(!b) return;
   const keep=mode==="one"?FL.find(f=>counts[f.id]>0):null;
-  size=SIZES[+b.dataset.i]; if(keep){ FL.forEach(f=>counts[f.id]=0); counts[keep.id]=size.n; } else if(mode==="one"){ FL.forEach(f=>counts[f.id]=0); } else mix(); touched=true; sizesEl.querySelectorAll(".size").forEach(x=>x.setAttribute("aria-pressed",x===b)); renderTray(); say("");
+  size=SIZES[+b.dataset.i]; if(keep){ FL.forEach(f=>counts[f.id]=0); counts[keep.id]=size.n; } else if(mode==="one"){ FL.forEach(f=>counts[f.id]=0); } else mix(); touched=pending=true; sizesEl.querySelectorAll(".size").forEach(x=>x.setAttribute("aria-pressed",x===b)); renderTray(); say("");
   if(mode==="one") renderBuilder();
   if(window.gsap && !reduce) gsap.from(tray.querySelectorAll(".slot img"),{scale:.3,opacity:0,y:-30,duration:.5,stagger:.025,ease:"back.out(1.8)"});
 });
@@ -987,7 +1015,7 @@ picker.addEventListener("click",e=>{
   const id=b.closest(".pick").dataset.id, d=+b.dataset.d;
   if(d>0 && total()>=size.n){ say(t("order.full"),true); return; }
   if(d<0 && counts[id]===0) return;
-  counts[id]+=d; say(""); touched=true;
+  counts[id]+=d; say(""); touched=pending=true;
   let idx=null; if(d>0){ let c=0; for(const f of FL){ c+=counts[f.id]; if(f.id===id){ idx=c-1; break; } } }
   renderTray(idx);
 });
@@ -995,22 +1023,28 @@ document.getElementById("mode").addEventListener("click",e=>{
   const b=e.target.closest("[data-mode]"); if(!b||b.dataset.mode===mode) return;
   mode=b.dataset.mode;
   if(mode==="one"){ const top=FL.reduce((a,f)=>counts[f.id]>counts[a.id]?f:a,FL[0]); fillOne(top.id,false); } else { mix(); }
-  renderBuilder(); touched=true;
+  renderBuilder(); touched=pending=true;
 });
 function fillOne(id,anim=true){
   FL.forEach(f=>counts[f.id]=0); counts[id]=size.n; renderTray();
   if(anim && window.gsap && !reduce) gsap.from(tray.querySelectorAll(".slot img"),{y:-60,scale:.4,opacity:0,duration:.5,stagger:.03,ease:"back.out(2)"});
 }
-picker.addEventListener("click",e=>{ const b=e.target.closest("[data-fill]"); if(!b) return; fillOne(b.dataset.fill); touched=true; updateCart(); });
+picker.addEventListener("click",e=>{ const b=e.target.closest("[data-fill]"); if(!b) return; fillOne(b.dataset.fill); touched=pending=true; updateCart(); });
 document.getElementById("mix").addEventListener("click",()=>{ mode="mix"; mix(); renderBuilder(); say("");
   if(window.gsap && !reduce) gsap.from(tray.querySelectorAll(".slot img"),{scale:.3,opacity:0,duration:.4,stagger:.02,ease:"back.out(1.8)"}); });
 
 /* ---- кошик і оформлення ---- */
 const done=document.getElementById("done"), summary=document.getElementById("summary"), copyStatus=document.getElementById("copyStatus");
 const sheet=document.getElementById("sheet"), cartbar=document.getElementById("cartbar");
-let touched=false, pastHero=false, inOrder=false;
+let touched=false, pending=false, pastHero=false, inOrder=false, sentOk=false;
+const LSK="im_cart_v1";
+let CART=[]; try{ CART=(JSON.parse(localStorage.getItem(LSK)||"[]")||[]).filter(b=>b&&SIZES.some(x=>x.n===b.n)&&b.counts); }catch(_){ CART=[]; }
+function saveCart(){ try{ localStorage.setItem(LSK,JSON.stringify(CART)); }catch(_){} }
+const cartSum=()=>CART.reduce((a,b)=>a+b.price,0);
+function builderBox(){ if(total()<size.n) mixFill(); const c={}; FL.forEach(f=>{ if(counts[f.id]) c[f.id]=counts[f.id]; }); return {n:size.n,price:size.price,counts:c}; }
+function addToCart(box){ CART.push(box); saveCart(); pending=false; syncHeadCart(Object.keys(box.counts)); updateCart(); }
 function goOrder(){ const el=document.getElementById("order"); if(window.__lenis) window.__lenis.scrollTo(el,{offset:-70}); else el.scrollIntoView({behavior:"smooth"}); }
-let lastPt=null, prevCounts=null;
+let lastPt=null;
 addEventListener("pointerdown",e=>{ lastPt={x:e.clientX,y:e.clientY,t:Date.now()}; },{capture:true,passive:true});
 function flyToCart(ids){
   const hc=document.getElementById("hcart"), r=hc.getBoundingClientRect();
@@ -1029,35 +1063,48 @@ function flyToCart(ids){
   });
 }
 function bumpCart(){ if(window.gsap && !reduce) gsap.fromTo("#hcart",{scale:1.28},{scale:1,duration:.5,ease:"elastic.out(1,.45)"}); }
-function syncHeadCart(n){
-  const hc=document.getElementById("hcart"), on=touched && n>0;
-  const added=prevCounts ? FL.filter(f=>counts[f.id]>(prevCounts[f.id]||0)).map(f=>f.id) : [];
-  if(on || !prevCounts) prevCounts=Object.fromEntries(FL.map(f=>[f.id,counts[f.id]]));
+function syncHeadCart(added){
+  const hc=document.getElementById("hcart"), on=CART.length>0;
   const was=!hc.hidden; hc.hidden=!on; document.getElementById("top").classList.toggle("has-cart",on);
-  document.getElementById("hcartN").textContent=n;
-  hc.setAttribute("aria-label",`${t("cart.box")(size.n)} · ${n}/${size.n}`);
-  if(on && added.length){ if(!was && window.gsap && !reduce) gsap.from(hc,{scale:0,duration:.35,ease:"back.out(2)"}); flyToCart(added); }
+  document.getElementById("hcartN").textContent=CART.length;
+  hc.setAttribute("aria-label",`${t("cart.boxes")(CART.length)} · ${money(cartSum())}`);
+  if(on && added && added.length){ if(!was && window.gsap && !reduce) gsap.from(hc,{scale:0,duration:.35,ease:"back.out(2)"}); flyToCart(added); }
 }
 function updateCart(){
-  const n=total(); syncHeadCart(n);
+  const n=total();
+  if(CART.length && !(pending && n>0 && !inOrder)){
+    const ids=[...new Set(CART.flatMap(b=>Object.keys(b.counts)))];
+    document.getElementById("cartText").innerHTML=`${t("cart.boxes")(CART.length)}<b>${money(cartSum())}</b>`;
+    document.getElementById("cartDots").innerHTML=ids.slice(0,5).map(id=>`<img src="img/${id}-s.webp" alt="">`).join("");
+    document.getElementById("cartGo").textContent=t("cart.checkout");
+    cartbar.classList.toggle("off",!pastHero); return;
+  }
   if(n===0 || !touched){ document.getElementById("cartText").innerHTML=`${t("cart.from")(money(SIZES[0].price))}`; document.getElementById("cartDots").innerHTML=FL.map(f=>`<img src="img/${f.id}-s.webp" alt="">`).join(""); document.getElementById("cartGo").textContent=t("nav.cta"); cartbar.classList.toggle("off",!(pastHero && !inOrder)); return; }
   document.getElementById("cartText").innerHTML=`${t("cart.box")(size.n)} · ${n}/${size.n}<b>${money(size.price)}</b>`;
   document.getElementById("cartDots").innerHTML=FL.filter(f=>counts[f.id]).slice(0,5).map(f=>`<img src="img/${f.id}-s.webp" alt="">`).join("");
-  document.getElementById("cartGo").textContent=t("cart.checkout");
-  cartbar.classList.toggle("off",!(pastHero && (!inOrder || touched)));
+  document.getElementById("cartGo").textContent=n<size.n?t("cart.finish"):t("cart.add");
+  cartbar.classList.toggle("off",!(pastHero && !inOrder));
+}
+function renderCart(){
+  const form=document.getElementById("checkout"), L=document.getElementById("coLines");
+  form.classList.toggle("is-empty",!CART.length);
+  L.innerHTML = CART.length ? CART.map((b,i)=>`<div class="cbox"><div class="ch"><b>${t("cart.box")(b.n)}</b><span class="pr">${money(b.price)}</span><button type="button" class="rm" data-rm="${i}" aria-label="${t("co.remove")}">×</button></div><div class="cf">${FL.filter(f=>b.counts[f.id]).map(f=>`<span><img src="img/${f.id}-s.webp" alt="">${t("f."+f.id)[0]} × ${b.counts[f.id]}</span>`).join("")}</div></div>`).join("")
+    : `<p class="cempty">${t("co.empty")}</p>`;
+  document.getElementById("addMore").textContent = CART.length ? t("co.more") : t("co.build");
+  document.getElementById("coSum").textContent=money(cartSum());
+  document.getElementById("payBtn").textContent=t("co.pay")(money(cartSum()));
 }
 function openCheckout(){
-  if(total()===0){ say(t("err.pick"),true); return; }
-  if(total()<size.n){ mixFill(); }
-  document.getElementById("coLines").innerHTML=`<div class="line"><span><b>${t("cart.box")(size.n)}</b></span><b>${money(size.price)}</b></div>`+
-    FL.filter(f=>counts[f.id]).map(f=>`<div class="line"><img src="img/${f.id}-s.webp" alt=""><span>${t("f."+f.id)[0]}</span><b>× ${counts[f.id]}</b></div>`).join("");
-  document.getElementById("coSum").textContent=money(size.price);
-  document.getElementById("payBtn").textContent=t("co.pay")(money(size.price));
+  renderCart();
   document.getElementById("coStatus").textContent="";
-  showFortune(false); sheet.hidden=false; lockPage(true); document.getElementById("checkout").scrollTop=0;
+  showFortune(true); sheet.hidden=false; lockPage(true); document.getElementById("checkout").scrollTop=0;
   if(matchMedia("(pointer:fine)").matches) document.getElementById("o-name").focus({preventScroll:true});
   if(window.gsap && !reduce) gsap.from("#checkout",{xPercent:100,duration:.5,ease:"power3.out"});
 }
+document.getElementById("coLines").addEventListener("click",e=>{ const b=e.target.closest("[data-rm]"); if(!b) return;
+  const go=()=>{ CART.splice(+b.dataset.rm,1); saveCart(); renderCart(); syncHeadCart(); updateCart(); };
+  if(window.gsap && !reduce) gsap.to(b.closest(".cbox"),{opacity:0,x:30,duration:.25,ease:"power2.in",onComplete:go}); else go(); });
+document.getElementById("addMore").addEventListener("click",()=>{ closeSheet(); goOrder(); });
 function mixFill(){ let i=0; while(total()<size.n){ counts[FL[i%FL.length].id]++; i++; } renderTray(); }
 function lockPage(on){ if(window.__lenis){ on?window.__lenis.stop():window.__lenis.start(); } document.documentElement.style.overflow=on?"hidden":""; }
 function closeSheet(){ sheet.hidden=true; if(done.hidden) lockPage(false); }
@@ -1072,17 +1119,24 @@ function showFortune(next){
 document.getElementById("ftMore").addEventListener("click",()=>showFortune(true));
 document.getElementById("sheetX").addEventListener("click",closeSheet);
 sheet.addEventListener("click",e=>{ if(e.target===sheet) closeSheet(); });
-document.getElementById("cartGo").addEventListener("click",()=>{ if(total()===0||!touched) goOrder(); else openCheckout(); });
-document.getElementById("hcart").addEventListener("click",()=>{ if(total()===0||!touched) goOrder(); else openCheckout(); });
-document.getElementById("toCheckout").addEventListener("click",()=>{ if(total()===0){ say(t("err.pick"),true); return; } touched=true; updateCart(); openCheckout(); });
+document.getElementById("cartGo").addEventListener("click",()=>{ const n=total();
+  if(pending && n>0 && !inOrder){ if(n<size.n) goOrder(); else { addToCart(builderBox()); } return; }
+  if(CART.length) openCheckout(); else goOrder(); });
+document.getElementById("hcart").addEventListener("click",()=>{ if(CART.length) openCheckout(); else goOrder(); });
+document.getElementById("toCheckout").addEventListener("click",()=>{ if(total()===0){ say(t("err.pick"),true); return; }
+  touched=true; addToCart(builderBox()); FL.forEach(f=>counts[f.id]=0); renderBuilder(); say(t("cart.added")); const b=document.getElementById("toCheckout"); b.textContent=t("cart.added"); setTimeout(()=>{ b.textContent=t("cart.add"); },1800); });
 document.getElementById("checkout").addEventListener("submit",e=>{
   e.preventDefault();
   const v=id=>document.getElementById(id).value.trim(), cs=document.getElementById("coStatus");
   if(!v("o-name")){ cs.textContent=t("err.name"); cs.className="status err"; document.getElementById("o-name").focus(); return; }
   if(!v("o-contact")){ cs.textContent=t("err.contact"); cs.className="status err"; document.getElementById("o-contact").focus(); return; }
   const way=document.getElementById("o-way"); const wayTxt=way.options[way.selectedIndex].textContent;
-  const lines=[t("sum.head"), t("sum.box")(size.n,money(size.price)), ...FL.filter(f=>counts[f.id]).map(f=>`• ${t("f."+f.id)[0]} × ${counts[f.id]}`), "",
-    `${t("sum.name")}: ${v("o-name")}`, `${t("sum.contact")}: ${v("o-contact")}`];
+  if(!CART.length){ closeSheet(); goOrder(); return; }
+  const lines=[t("sum.head")];
+  CART.forEach((b,i)=>{ lines.push(`${CART.length>1?(i+1)+". ":""}${t("sum.box")(b.n,money(b.price))}`); FL.filter(f=>b.counts[f.id]).forEach(f=>lines.push(`• ${t("f."+f.id)[0]} × ${b.counts[f.id]}`)); });
+  if(CART.length>1) lines.push(`${t("sum.total")}: ${money(cartSum())}`);
+  lines.push("",
+    `${t("sum.name")}: ${v("o-name")}`, `${t("sum.contact")}: ${v("o-contact")}`);
   if(v("o-date")) lines.push(`${t("sum.date")}: ${v("o-date")}`);
   lines.push(`${t("sum.way")}: ${wayTxt}`);
   if(v("o-gift")) lines.push(`${t("sum.gift")}: ${v("o-gift")}`);
@@ -1093,9 +1147,12 @@ document.getElementById("checkout").addEventListener("submit",e=>{
   done.hidden=false; closeSheet(); lockPage(true); document.getElementById("doneX").focus({preventScroll:true});
   playBox(document.getElementById("mini")); confetti();
 });
-document.getElementById("doneX").addEventListener("click",()=>{ done.hidden=true; lockPage(false); });
-done.addEventListener("click",e=>{ if(e.target===done){ done.hidden=true; lockPage(false); } });
-addEventListener("keydown",e=>{ if(e.key==="Escape"){ done.hidden=true; closeSheet(); lockPage(false); } });
+function closeDone(){ if(done.hidden) return; done.hidden=true; lockPage(false); if(sentOk){ CART=[]; saveCart(); sentOk=false; syncHeadCart(); updateCart(); } }
+["smsBtn","copy"].forEach(id=>document.getElementById(id).addEventListener("click",()=>{ sentOk=true; }));
+document.querySelector('#done a[href^="https://ig.me"]').addEventListener("click",()=>{ sentOk=true; });
+document.getElementById("doneX").addEventListener("click",closeDone);
+done.addEventListener("click",e=>{ if(e.target===done) closeDone(); });
+addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeDone(); closeSheet(); lockPage(false); } });
 document.getElementById("copy").addEventListener("click",()=>{
   const txt=summary.textContent;
   const manual=()=>{ const r=document.createRange(); r.selectNodeContents(summary); const s=getSelection(); s.removeAllRanges(); s.addRange(r); copyStatus.textContent=t("done.manual"); };
@@ -1117,18 +1174,21 @@ function renderReady(){
 }
 document.getElementById("ready").addEventListener("click",e=>{
   const b=e.target.closest("[data-buy],[data-custom]"); if(!b) return;
-  const i=+(b.dataset.buy ?? b.dataset.custom); size=SIZES[i]; mode="mix"; mix();
-  if(PRESET[size.n]){ FL.forEach(f=>counts[f.id]=0); PRESET[size.n].forEach(id=>counts[id]++); }
-  renderBuilder(); touched=true; updateCart();
-  if(b.dataset.buy!==undefined) openCheckout(); else document.getElementById("sizes").scrollIntoView({behavior:"smooth",block:"start"});
+  const sz=SIZES[+(b.dataset.buy ?? b.dataset.custom)], c={};
+  if(PRESET[sz.n]) PRESET[sz.n].forEach(id=>c[id]=(c[id]||0)+1); else for(let k=0;k<sz.n;k++){ const id=FL[k%FL.length].id; c[id]=(c[id]||0)+1; }
+  touched=true;
+  if(b.dataset.buy!==undefined){ addToCart({n:sz.n,price:sz.price,counts:c}); b.textContent=t("cart.added"); setTimeout(()=>{ b.textContent=t("r.buy"); },1800); return; }
+  size=sz; mode="mix"; FL.forEach(f=>counts[f.id]=c[f.id]||0); renderBuilder(); pending=true; updateCart();
+  document.getElementById("sizes").scrollIntoView({behavior:"smooth",block:"start"});
 });
 /* ---- додати зі смаку ---- */
 document.getElementById("flavourList").addEventListener("click",e=>{
   const b6=e.target.closest("[data-buy6]");
-  if(b6){ size=DEF; mode="one"; FL.forEach(f=>counts[f.id]=0); counts[b6.dataset.buy6]=6; renderBuilder(); touched=true; updateCart(); openCheckout(); return; }
+  if(b6){ touched=true; addToCart({n:DEF.n,price:DEF.price,counts:{[b6.dataset.buy6]:DEF.n}}); const o=b6.textContent; b6.textContent=t("cart.added"); setTimeout(()=>{ b6.textContent=o; },1800); return; }
   const b=e.target.closest("[data-add]"); if(!b) return;
+  if(!pending){ FL.forEach(f=>counts[f.id]=0); if(mode==="one"&&size.n>1){ mode="mix"; renderBuilder(); } }
   if(total()>=size.n){ const bigger=SIZES.find(x=>x.n>size.n); if(bigger){ size=bigger; sizesEl.querySelectorAll(".size").forEach(x=>x.setAttribute("aria-pressed",SIZES[+x.dataset.i]===size)); } else return; }
-  counts[b.dataset.add]++; touched=true; renderTray(); updateCart();
+  counts[b.dataset.add]++; touched=pending=true; renderTray(); updateCart();
   b.textContent=t("fl.added")(counts[b.dataset.add]);
   if(window.gsap && !reduce){ const img=b.closest(".flavour").querySelector(".whole"); const r=img.getBoundingClientRect(), c=cartbar.getBoundingClientRect();
     const fly=img.cloneNode(); Object.assign(fly.style,{position:"fixed",left:r.left+"px",top:r.top+"px",width:r.width+"px",zIndex:95,pointerEvents:"none",margin:0});
@@ -1271,7 +1331,7 @@ else if("IntersectionObserver" in window){
   if(narrow.matches) reelsRow.querySelectorAll("video").forEach(v=>{ v.src=v.getAttribute("src").replace("vid/","vid/m/"); if(v.src.includes("box12")) v.poster="vid/m/box12.webp"; });
   vids.forEach(v=>io.observe(v));
 }
-renderStatic(); renderFlavours(); makeBits(); renderBuilder(); renderReady(); updateCart();
+renderStatic(); renderFlavours(); makeBits(); renderBuilder(); renderReady(); updateCart(); syncHeadCart();
 /* ---- зима: гілочки ялини і сніг ---- */
 function sprigSVG(cls){
   const bez=(p0,p1,p2,p3)=>t=>{ const u=1-t; return [u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0], u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]]; };
@@ -1336,7 +1396,9 @@ function winter(){
   })(0);
 }
 if(SEASON==="winter") winter();
-const topEl=document.getElementById("top");
+const topEl=document.getElementById("top"), toTop=document.getElementById("toTop");
+toTop.addEventListener("click",()=>{ if(window.__lenis) window.__lenis.scrollTo(0,{duration:1.4}); else scrollTo({top:0,behavior:"smooth"}); });
+addEventListener("scroll",()=>{ toTop.classList.toggle("on",scrollY>innerHeight*1.4); },{passive:true});
 addEventListener("scroll",()=>{ topEl.classList.toggle("scrolled",scrollY>10); const ph=scrollY>innerHeight*.7; if(ph!==pastHero){ pastHero=ph; updateCart(); } },{passive:true});
 if("IntersectionObserver" in window){ new IntersectionObserver(es=>{ inOrder=es[0].isIntersecting; updateCart(); },{rootMargin:"-30% 0px -30% 0px"}).observe(document.getElementById("order")); }
 
