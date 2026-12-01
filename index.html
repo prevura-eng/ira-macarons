@@ -123,6 +123,19 @@ header.top.scrolled{border-bottom-color:var(--line)}
 .tower{isolation:isolate;cursor:pointer;-webkit-tap-highlight-color:transparent;outline-offset:6px}
 .thint{position:absolute;left:50%;bottom:-3%;translate:-50% 0;z-index:7;font:600 12px/1 var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--paper);border:1px solid var(--line);padding:9px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 10px 24px -14px rgba(var(--sh),.6);pointer-events:none}
 .thint::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pink);margin-right:8px;vertical-align:1px;animation:ping 1.6s ease-out infinite}
+/* ЗИМОВИЙ ШАР — вмикається SEASON="winter" у скрипті; щоб прибрати, поставити SEASON="" */
+:root[data-season="winter"]{--gold:linear-gradient(105deg,#8C6A2F 0%,#D9B86C 22%,#A77F3A 42%,#FFF0C2 50%,#B0883F 60%,#E3C47C 80%,#8C6A2F 100%)}
+:root[data-season="winter"] .hero h1 .sheen{background-image:var(--gold)}
+:root[data-season="winter"] .ticker .row span::after{width:15px;height:15px;transform:none;background:var(--gold);background-size:200% 200%;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0-10V10M-8.7-5 8.7 5M-8.7 5 8.7-5M0-10-3-7M0-10 3-7M0 10-3 7M0 10 3 7'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg stroke='%23000' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M0-10V10M-8.7-5 8.7 5M-8.7 5 8.7-5M0-10-3-7M0-10 3-7M0 10-3 7M0 10 3 7'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+canvas.snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:65}
+.sprig{position:absolute;pointer-events:none;overflow:visible;transform-origin:15% 90%;animation:sway 7s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(var(--sh),.18))}
+.tower .sprig.a{left:-16%;bottom:0;width:60%;z-index:0}
+.tower .sprig.b{right:-14%;top:22%;width:40%;z-index:0;transform:scaleX(-1) rotate(-14deg);animation:none}
+.final .sprig.a{left:3%;top:38%;width:clamp(130px,15vw,220px)}
+.final .sprig.b{right:3%;top:42%;width:clamp(110px,12vw,180px);transform:scaleX(-1);animation:none}
+@media (max-width:1100px){.final .sprig{display:none}}
+@keyframes sway{0%,100%{rotate:0deg}50%{rotate:2.2deg}}
+@media (max-width:700px){.final .sprig{display:none}}
 canvas.sparkle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
 @media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.tower{max-width:340px;order:-1}}
 
@@ -694,6 +707,8 @@ footer .copy{grid-column:1/-1;font-size:13px;color:#D9C6BA;border-top:1px solid 
 <script>
 (function(){
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const SEASON = "winter"; // зимове оформлення; "" — вимкнути
+if(SEASON) document.documentElement.dataset.season = SEASON;
 const PIECE = 4;
 const SIZES = [{n:1,price:4,cols:1,key:""},{n:2,price:7,cols:2,key:""},{n:3,price:10,cols:3,key:"s3"},{n:5,price:16,cols:5,key:""},{n:6,price:19,cols:3,key:"s6"},{n:10,price:30,cols:5,key:""},{n:12,price:32,cols:4,key:"s12"}];
 const DEF = SIZES.find(x=>x.n===6), READY=[3,6,12];
@@ -710,7 +725,7 @@ const FL = [
 const T = {
 en:{
  "gift.tap":"Tap to open","gift.packs":"Our boxes","gift.p1":"Three gift boxes with ribbons","gift.p2":"Gold box of twelve macarons with a pink ribbon","gift.p3":"Kraft box tied with a red ribbon","hero.tap":"Tap to shuffle","hero.shuffle":"Shuffle the flavours","gift.open":"Open the gift box","gift.inside":"Six macarons, one ribbon, your card","gift.build":"Build this box","gift.close":"Close the box","nav.cta":"Order","cart.from":(p)=>`Macarons from ${p}`,"nav.flavours":"Flavours","nav.atelier":"Atelier","nav.gift":"Gift box","nav.order":"Order","nav.faq":"FAQ",
- "hero.eyebrow":"Handmade French macarons","hero.title":"Crisp shell. <span class=\"sheen\">Tender</span> heart.",
+ "hero.eyebrow":"Handmade French macarons","w.hero.eyebrow":"Holiday edition · Handmade macarons","w.gift.eyebrow":"Holiday gifting","w.final.lead":"Holiday boxes, new flavours and fresh batches appear on Instagram first.","hero.title":"Crisp shell. <span class=\"sheen\">Tender</span> heart.",
  "hero.lead":"A crackle of almond shell, then a soft, chewy centre and a thick layer of cream. Eight flavours, baked in small batches and packed fresh for you.",
  "hero.cta1":"Shop boxes","hero.cta2":"See the flavours","hero.f1":"signature flavours","hero.f2":"macarons per box","hero.f3b":"Made to order","hero.f3":"a fresh batch just for you",
  "fl.eyebrow":"The collection","fl.title":"Eight flavours, each with its own colour","fl.lead":"Every macaron on this page is real, photographed in our kitchen. Tap “See inside” to look at the filling.",
@@ -766,7 +781,7 @@ en:{
 },
 fr:{
  "gift.tap":"Touchez pour ouvrir","gift.packs":"Nos coffrets","gift.p1":"Trois coffrets cadeaux avec rubans","gift.p2":"Coffret doré de douze macarons, ruban rose","gift.p3":"Coffret kraft noué d’un ruban rouge","hero.tap":"Touchez pour mélanger","hero.shuffle":"Mélanger les saveurs","gift.open":"Ouvrir le coffret","gift.inside":"Six macarons, un ruban, votre carte","gift.build":"Composer ce coffret","gift.close":"Fermer le coffret","nav.cta":"Commander","cart.from":(p)=>`Macarons dès ${p}`,"nav.flavours":"Saveurs","nav.atelier":"Atelier","nav.gift":"Coffret","nav.order":"Commander","nav.faq":"FAQ",
- "hero.eyebrow":"Macarons français faits à la main","hero.title":"Coque croquante. Cœur <span class=\"sheen\">fondant</span>.",
+ "hero.eyebrow":"Macarons français faits à la main","w.hero.eyebrow":"Édition des fêtes · Faits main","w.gift.eyebrow":"Cadeaux des fêtes","w.final.lead":"Coffrets des fêtes, nouvelles saveurs et fournées fraîches : tout paraît d’abord sur Instagram.","hero.title":"Coque croquante. Cœur <span class=\"sheen\">fondant</span>.",
  "hero.lead":"Le craquant de la coque aux amandes, puis un cœur moelleux et une généreuse couche de crème. Huit saveurs, en petites fournées, emballées fraîches pour vous.",
  "hero.cta1":"Voir les coffrets","hero.cta2":"Voir les saveurs","hero.f1":"saveurs signature","hero.f2":"macarons par coffret","hero.f3b":"Sur commande","hero.f3":"une fournée fraîche pour vous",
  "fl.eyebrow":"La collection","fl.title":"Huit saveurs, chacune sa couleur","fl.lead":"Tous les macarons de cette page sont réels, photographiés dans notre cuisine. Touchez « Voir l’intérieur » pour découvrir la garniture.",
@@ -868,6 +883,7 @@ function renderStatic(){
   document.getElementById("giftSteps").innerHTML = t("gift.s").map(s=>`<span>${s}</span>`).join("");
   document.getElementById("scene").setAttribute("aria-label", t("gift.open"));
   document.querySelectorAll("img[data-tl]").forEach(im=>im.alt=t(im.dataset.tl));
+  if(SEASON==="winter") ["hero.eyebrow","gift.eyebrow","final.lead"].forEach(k=>document.querySelectorAll(`[data-t="${k}"]`).forEach(el=>el.textContent=t("w."+k)));
   document.getElementById("bcNames").innerHTML = ["pistachio","lemon","white","biscoff","caramel","milk"].map(id=>`<span>${t("f."+id)[0]}</span>`).join("");
   document.getElementById("faqList").innerHTML = t("faq").map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join("");
   document.querySelector(".tower").setAttribute("aria-label", t("hero.shuffle")+": "+names.join(", "));
@@ -1166,6 +1182,45 @@ else if("IntersectionObserver" in window){
   }
 }
 renderStatic(); renderFlavours(); makeBits(); renderBuilder(); renderReady(); updateCart();
+/* ---- зима: гілочки ялини і сніг ---- */
+function sprigSVG(cls){
+  const bez=(p0,p1,p2,p3)=>t=>{ const u=1-t; return [u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0], u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]]; };
+  const branch=(f,n,len,dark,light)=>{ let back="",front="";
+    for(let k=1;k<=n;k++){ const t=k/(n+1), [x,y]=f(t), [x2,y2]=f(Math.min(1,t+.01)), a=Math.atan2(y2-y,x2-x), L=len*(1-t*.5);
+      [1,-1].forEach(sg=>{ const b1=a+sg*.95, b2=a+sg*.7, cx=x+Math.cos(b1)*L*.55, cy=y+Math.sin(b1)*L*.55;
+        back+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${(x+Math.cos(b2)*L).toFixed(1)} ${(y+Math.sin(b2)*L).toFixed(1)}"/>`;
+        front+=`<path d="M${x.toFixed(1)} ${y.toFixed(1)} l${(Math.cos(b1)*L*.62).toFixed(1)} ${(Math.sin(b1)*L*.62).toFixed(1)}"/>`; }); }
+    return `<g fill="none" stroke-linecap="round"><g stroke="${dark}" stroke-width="5">${back}</g><g stroke="${light}" stroke-width="2.6">${front}</g></g>`; };
+  const main=bez([14,176],[64,132],[118,80],[204,16]), side=bez([92,112],[104,84],[122,62],[150,46]);
+  return `<svg class="sprig ${cls}" viewBox="0 0 230 200" aria-hidden="true"><defs><linearGradient id="gld${cls}" x1="0" x2="1"><stop offset="0" stop-color="#8C6A2F"/><stop offset=".5" stop-color="#F3DC9C"/><stop offset="1" stop-color="#A77F3A"/></linearGradient></defs>
+    ${branch(side,9,22,"#2A4334","#56775F")}${branch(main,22,36,"#2A4334","#5F8268")}
+    <path d="M14 176 C64 132 118 80 204 16" stroke="url(#gld${cls})" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".9"/>
+    <g fill="#9E2F4D"><circle cx="66" cy="134" r="8"/><circle cx="82" cy="140" r="6.5"/><circle cx="72" cy="150" r="7"/></g>
+    <g fill="#fff" opacity=".6"><circle cx="63.5" cy="131" r="2.2"/><circle cx="69.5" cy="147" r="1.8"/><circle cx="80" cy="137.5" r="1.6"/></g></svg>`;
+}
+function winter(){
+  document.querySelector(".tower").insertAdjacentHTML("beforeend",sprigSVG("a")+sprigSVG("b"));
+  document.querySelector(".final").insertAdjacentHTML("afterbegin",sprigSVG("a")+sprigSVG("b"));
+  if(reduce) return;
+  const c=document.createElement("canvas"); c.className="snow"; c.setAttribute("aria-hidden","true"); document.body.appendChild(c);
+  const x=c.getContext("2d"); let W,H,dpr;
+  const size=()=>{ dpr=Math.min(1.5,devicePixelRatio||1); W=innerWidth; H=innerHeight; c.width=W*dpr; c.height=H*dpr; x.setTransform(dpr,0,0,dpr,0,0); };
+  size(); addEventListener("resize",size);
+  const N=innerWidth<700?16:32;
+  const F=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H,r:1.2+Math.random()*2.6,v:.25+Math.random()*.55,ph:Math.random()*6.28,o:.55+Math.random()*.35}));
+  let last=0;
+  (function tick(ts){
+    requestAnimationFrame(tick); if(document.hidden || ts-last<30) return; last=ts;
+    x.clearRect(0,0,W,H);
+    for(const f of F){
+      f.y+=f.v; f.ph+=.012; f.x+=Math.sin(f.ph)*.35; if(f.y>H+6){ f.y=-6; f.x=Math.random()*W; }
+      x.globalAlpha=f.o; x.shadowColor="rgba(90,55,45,.35)"; x.shadowBlur=3;
+      if(f.r>3.1){ x.strokeStyle="#fff"; x.lineWidth=1.1; x.beginPath(); for(let k=0;k<3;k++){ const a=k*Math.PI/3+f.ph*.3; x.moveTo(f.x-Math.cos(a)*f.r*1.6,f.y-Math.sin(a)*f.r*1.6); x.lineTo(f.x+Math.cos(a)*f.r*1.6,f.y+Math.sin(a)*f.r*1.6); } x.stroke(); }
+      else { x.fillStyle="#fff"; x.beginPath(); x.arc(f.x,f.y,f.r,0,6.283); x.fill(); }
+    }
+  })(0);
+}
+if(SEASON==="winter") winter();
 const topEl=document.getElementById("top");
 addEventListener("scroll",()=>{ topEl.classList.toggle("scrolled",scrollY>10); const ph=scrollY>innerHeight*.7; if(ph!==pastHero){ pastHero=ph; updateCart(); } },{passive:true});
 if("IntersectionObserver" in window){ new IntersectionObserver(es=>{ inOrder=es[0].isIntersecting; updateCart(); },{rootMargin:"-30% 0px -30% 0px"}).observe(document.getElementById("order")); }
