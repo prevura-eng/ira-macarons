@@ -3,6 +3,14 @@
 <title>Ira Macarons</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Handmade French macarons, made to order. Macarons français faits à la main, sur commande.">
+<link rel="canonical" href="https://iramacarons.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iramacarons.com/">
+<meta property="og:title" content="Ira Macarons">
+<meta property="og:description" content="Handmade French macarons in L’Isle-Verte, QC. Macarons faits à la main.">
+<meta property="og:image" content="https://iramacarons.com/img/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Manrope:wght@400;500;600;700&display=swap">
@@ -674,7 +682,7 @@ footer .copy{grid-column:1/-1;font-size:13px;color:#D9C6BA;border-top:1px solid 
     </div>
     <div class="two">
       <label for="o-date"><span data-t="form.date"></span><input id="o-date" name="date" type="date"></label>
-      <label for="o-way"><span data-t="form.way"></span><select id="o-way" name="way"><option value="pickup" data-t="form.pickup"></option><option value="delivery" data-t="form.delivery"></option></select></label>
+      <label for="o-way"><span data-t="form.way"></span><select id="o-way" name="way"><option value="madub" data-t="form.pickup"></option></select></label>
     </div>
     <label for="o-gift"><span data-t="form.gift"></span><textarea id="o-gift" name="gift" maxlength="160"></textarea></label>
     <div class="giftcard" aria-hidden="true"><small>Ira Macarons</small><p id="giftPrev" class="empty"></p></div>
@@ -764,15 +772,15 @@ en:{
  "r.tag":"Bestseller","r.buy":"Buy now","r.custom":"Customise",
  "cart.checkout":"Checkout","cart.box":(n)=>n===1?"1 macaron":`Box of ${n}`,
  "co.title":"Your order","co.pay":(p)=>`Send order request · ${p}`,
- "co.note":"No online payment. Ira will contact you to confirm the date, pickup or delivery, and how to pay.",
+ "co.note":"No online payment. Ira will contact you to confirm the date, pickup time and how to pay.",
 
  "order.mix":"Even assortment","order.fill":(a,b)=>`${a} of ${b} placed`,"order.full":"The box is full. Remove a flavour or choose a larger box.",
  "s3":"to taste","s6":"most popular","s12":"best value","pcs":"pcs","pc":"pc",
- "form.title":"Your details","form.name":"Name","form.contact":"E-mail or phone","form.date":"Date needed","form.way":"Pickup or delivery","form.pickup":"Pickup","form.delivery":"Delivery",
- "form.note":"Notes: delivery address, allergies","form.gift":"Gift card message (optional)","form.giftph":"Your words will appear here","form.total":"Total","form.tax":"taxes included","form.submit":"Send request",
+ "form.title":"Your details","form.name":"Name","form.contact":"E-mail or phone","form.date":"Date needed","form.way":"Pickup point","form.pickup":"Resto Pub Le Madub, L’Isle-Verte","form.delivery":"Delivery",
+ "form.note":"Notes: allergies, wishes","form.gift":"Gift card message (optional)","form.giftph":"Your words will appear here","form.total":"Total","form.tax":"taxes included","form.submit":"Send request",
  "err.box":(t,n)=>`Your box has ${t} of ${n}. Add ${n-t} more or tap “Even assortment”.`,"err.name":"Please add your name.","err.contact":"Please add an e-mail or phone so we can confirm.",
- "done.title":"One last step","done.lead":"Tap “Send by text message”: your order is already written in the message. Ira will reply to confirm the date, pickup or delivery, and payment.","done.ig":"Send on Instagram","done.sms":"Send by text message","where.made":"Handmade in","where.at":"Available at","where.order":"Orders & questions","where.sms":"Text messages preferred","foot.sms":"Send a text message","final.call":"Call","tax.all":"All prices include taxes","done.copy":"Copy request","done.copied":"Copied. Paste it into your message.","done.manual":"Select the text above and copy it.",
- "sum.head":"Order request — Ira Macarons","sum.box":(n,p)=>`Box of ${n} — ${p}`,"sum.name":"Name","sum.contact":"Contact","sum.date":"Date","sum.way":"Pickup / delivery","sum.note":"Notes","sum.gift":"Card",
+ "done.title":"One last step","done.lead":"Tap “Send by text message”: your order is already written in the message. Ira will reply to confirm the date, pickup time and payment.","done.ig":"Send on Instagram","done.sms":"Send by text message","where.made":"Handmade in","where.at":"Available at","where.order":"Orders & questions","where.sms":"Text messages preferred","foot.sms":"Send a text message","final.call":"Call","tax.all":"All prices include taxes","done.copy":"Copy request","done.copied":"Copied. Paste it into your message.","done.manual":"Select the text above and copy it.",
+ "sum.head":"Order request — Ira Macarons","sum.box":(n,p)=>`Box of ${n} — ${p}`,"sum.name":"Name","sum.contact":"Contact","sum.date":"Date","sum.way":"Pickup","sum.note":"Notes","sum.gift":"Card",
  "occ.eyebrow":"Occasions","occ.title":"A box for every reason",
  "occ.1":"Birthdays","occ.1p":"A bright box instead of a cake, or next to it. Add a card with your wishes.",
  "occ.2":"Weddings & showers","occ.2p":"Favours for guests and a dessert table in your colours. Tell us the date and the number of guests.",
@@ -782,7 +790,7 @@ en:{
   ["How far ahead should I order?","Every batch is made to order. Send your request with the date you need, and we will confirm availability."],
   ["How should I store macarons?","In the fridge, in a closed box. Take them out 15–20 minutes before serving: the flavour opens up at room temperature."],
   ["What allergens do they contain?","Macaron shells are made with almond flour and egg whites, and the fillings contain dairy. Cookies & Cream and White Chocolate Biscoff contain wheat; Milk Chocolate Hazelnut contains hazelnuts. Please tell us about any allergy before ordering."],
-  ["Where can I buy them?","Our macarons are available at Resto Pub Le Madub, 75 rue du Seigneur-Côté, L’Isle-Verte. For a box made to order, send a text message to +1 (936) 285-9611 and we will agree on pickup or delivery."],
+  ["Where can I buy them?","Our macarons are available at Resto Pub Le Madub, 75 rue du Seigneur-Côté, L’Isle-Verte. For a box made to order, send a text message to +1 (936) 285-9611 and we will agree on a pickup time. No delivery for now: orders are picked up at Le Madub."],
   ["Can I choose the flavours?","Yes. Build the box above, or tap “Even assortment” and we will mix all eight. Have a special flavour wish? Tell us, and we will do our best to make it for you."]
  ],
  "final.title":"Follow the fresh batches","final.lead":"New flavours, boxes and seasonal sets appear on Instagram first.","final.cta1":"Build your box","final.cta2":"Open Instagram",
@@ -820,15 +828,15 @@ fr:{
  "r.tag":"Le plus vendu","r.buy":"Acheter","r.custom":"Personnaliser",
  "cart.checkout":"Commander","cart.box":(n)=>n===1?"1 macaron":`Coffret de ${n}`,
  "co.title":"Votre commande","co.pay":(p)=>`Envoyer la demande · ${p}`,
- "co.note":"Aucun paiement en ligne. Ira vous contactera pour confirmer la date, le ramassage ou la livraison, et le mode de paiement.",
+ "co.note":"Aucun paiement en ligne. Ira vous contactera pour confirmer la date, l’heure de ramassage et le mode de paiement.",
 
  "order.mix":"Assortiment égal","order.fill":(a,b)=>`${a} sur ${b} placés`,"order.full":"Le coffret est plein. Retirez une saveur ou choisissez un coffret plus grand.",
  "s3":"pour goûter","s6":"le plus demandé","s12":"meilleur prix","pcs":"pcs","pc":"pc",
- "form.title":"Vos coordonnées","form.name":"Nom","form.contact":"Courriel ou téléphone","form.date":"Date souhaitée","form.way":"Ramassage ou livraison","form.pickup":"Ramassage","form.delivery":"Livraison",
- "form.note":"Notes : adresse de livraison, allergies","form.gift":"Message de la carte (facultatif)","form.giftph":"Vos mots apparaîtront ici","form.total":"Total","form.tax":"taxes incluses","form.submit":"Envoyer la demande",
+ "form.title":"Vos coordonnées","form.name":"Nom","form.contact":"Courriel ou téléphone","form.date":"Date souhaitée","form.way":"Point de ramassage","form.pickup":"Resto Pub Le Madub, L’Isle-Verte","form.delivery":"Livraison",
+ "form.note":"Notes : allergies, souhaits","form.gift":"Message de la carte (facultatif)","form.giftph":"Vos mots apparaîtront ici","form.total":"Total","form.tax":"taxes incluses","form.submit":"Envoyer la demande",
  "err.box":(t,n)=>`Votre coffret contient ${t} sur ${n}. Ajoutez-en ${n-t} ou touchez « Assortiment égal ».`,"err.name":"Veuillez indiquer votre nom.","err.contact":"Veuillez indiquer un courriel ou un téléphone pour la confirmation.",
- "done.title":"Dernière étape","done.lead":"Touchez « Envoyer par texto » : votre commande est déjà écrite dans le message. Ira vous répondra pour confirmer la date, le ramassage ou la livraison, et le paiement.","done.ig":"Envoyer sur Instagram","done.sms":"Envoyer par texto","where.made":"Fait main à","where.at":"Disponibles chez","where.order":"Commandes et questions","where.sms":"Par texto de préférence","foot.sms":"Envoyer un texto","final.call":"Appeler","tax.all":"Tous les prix incluent les taxes","done.copy":"Copier la demande","done.copied":"Copié. Collez-le dans votre message.","done.manual":"Sélectionnez le texte ci-dessus et copiez-le.",
- "sum.head":"Demande de commande — Ira Macarons","sum.box":(n,p)=>`Coffret de ${n} — ${p}`,"sum.name":"Nom","sum.contact":"Contact","sum.date":"Date","sum.way":"Ramassage / livraison","sum.note":"Notes","sum.gift":"Carte",
+ "done.title":"Dernière étape","done.lead":"Touchez « Envoyer par texto » : votre commande est déjà écrite dans le message. Ira vous répondra pour confirmer la date, l’heure de ramassage et le paiement.","done.ig":"Envoyer sur Instagram","done.sms":"Envoyer par texto","where.made":"Fait main à","where.at":"Disponibles chez","where.order":"Commandes et questions","where.sms":"Par texto de préférence","foot.sms":"Envoyer un texto","final.call":"Appeler","tax.all":"Tous les prix incluent les taxes","done.copy":"Copier la demande","done.copied":"Copié. Collez-le dans votre message.","done.manual":"Sélectionnez le texte ci-dessus et copiez-le.",
+ "sum.head":"Demande de commande — Ira Macarons","sum.box":(n,p)=>`Coffret de ${n} — ${p}`,"sum.name":"Nom","sum.contact":"Contact","sum.date":"Date","sum.way":"Ramassage","sum.note":"Notes","sum.gift":"Carte",
  "occ.eyebrow":"Occasions","occ.title":"Un coffret pour chaque occasion",
  "occ.1":"Anniversaires","occ.1p":"Un coffret coloré à la place du gâteau, ou à côté. Ajoutez une carte avec vos vœux.",
  "occ.2":"Mariages et showers","occ.2p":"Cadeaux pour les invités et table sucrée à vos couleurs. Indiquez-nous la date et le nombre d’invités.",
@@ -838,7 +846,7 @@ fr:{
   ["Combien de temps à l’avance commander ?","Chaque fournée est préparée sur commande. Envoyez votre demande avec la date souhaitée et nous confirmerons la disponibilité."],
   ["Comment conserver les macarons ?","Au réfrigérateur, dans une boîte fermée. Sortez-les 15 à 20 minutes avant de servir : les saveurs s’expriment à température ambiante."],
   ["Quels allergènes contiennent-ils ?","Les coques sont faites de poudre d’amande et de blancs d’œufs, et les garnitures contiennent des produits laitiers. Biscuits et crème et Chocolat blanc et Biscoff contiennent du blé ; Chocolat au lait et noisette contient des noisettes. Signalez-nous toute allergie avant de commander."],
-  ["Où les acheter ?","Nos macarons sont disponibles chez Resto Pub Le Madub, 75, rue du Seigneur-Côté, à L’Isle-Verte. Pour un coffret sur commande, envoyez un texto au +1 (936) 285-9611 et nous conviendrons du ramassage ou de la livraison."],
+  ["Où les acheter ?","Nos macarons sont disponibles chez Resto Pub Le Madub, 75, rue du Seigneur-Côté, à L’Isle-Verte. Pour un coffret sur commande, envoyez un texto au +1 (936) 285-9611 et nous conviendrons de l’heure de ramassage. Pas de livraison pour le moment : les commandes se récupèrent au Madub."],
   ["Puis-je choisir les saveurs ?","Oui. Composez le coffret ci-dessus, ou touchez « Assortiment égal » et nous mélangerons les huit. Une saveur particulière ? Dites-le-nous, nous ferons de notre mieux pour la préparer pour vous."]
  ],
  "final.title":"Suivez les fournées fraîches","final.lead":"Nouvelles saveurs, coffrets et éditions saisonnières : tout paraît d’abord sur Instagram.","final.cta1":"Composer mon coffret","final.cta2":"Ouvrir Instagram",
