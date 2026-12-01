@@ -275,7 +275,13 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .packs figure{margin:0;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7);background:#1E1311}
 .packs img{width:100%;height:clamp(240px,30vw,420px);object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .packs figure:hover img{transform:scale(1.04)}
-@media (max-width:760px){.packs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.packs::-webkit-scrollbar{display:none}.packs figure{flex:0 0 66%;scroll-snap-align:center}.packs figure.w{flex-basis:86%}.packs img{height:340px}}
+.packs figure.t12{position:relative;overflow:visible;background:none}
+.packs figure.t12 img{border-radius:16px;background:#1E1311}
+.packs figure.t12:hover img{transform:none}
+.xtree{position:absolute;z-index:2;right:-26px;bottom:-40px;width:clamp(70px,6.4vw,96px);pointer-events:none;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45))}
+.xtree .star{transform-origin:50px 12px;animation:twinkle 3.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:1;scale:1}50%{opacity:.75;scale:.88}}
+@media (max-width:760px){.packs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.packs::-webkit-scrollbar{display:none}.packs figure{flex:0 0 66%;scroll-snap-align:center}.packs figure.w{flex-basis:86%}.packs{padding-bottom:44px;margin-bottom:-30px}.packs figure.t12{margin-right:22px}.packs img{height:340px}}
 .scene{position:relative;width:min(980px,100%);margin:0 auto;aspect-ratio:3.2/1}
 .scene .back{position:absolute;left:2%;right:2%;bottom:4%;height:30%;background:linear-gradient(var(--box-lip),var(--box));border-radius:10px 10px 6px 6px}
 .scene .row{position:absolute;left:4.5%;right:4.5%;bottom:7%;display:flex;align-items:flex-end;justify-content:space-between}
@@ -430,7 +436,7 @@ footer .copy{grid-column:1/-1;font-size:13px;color:#D9C6BA;border-top:1px solid 
 .reel video{width:100%;height:100%;object-fit:cover;display:block}
 .reel figcaption{font-family:var(--f-display);font-style:italic;font-size:clamp(17px,1.6vw,21px);line-height:1.3;color:#F7EDE5;font-variation-settings:"opsz" 30}
 .reel figcaption small{display:block;font:500 12px/1.4 var(--f-body);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:#D9C6BA;margin-bottom:4px}
-@media (max-width:860px){.reels{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.reels::-webkit-scrollbar{display:none}.reels{overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}.reel{flex:0 0 68%;scroll-snap-align:center}.reel:nth-child(even){margin-top:0}}
+@media (max-width:860px){.reels{grid-template-columns:1fr 1fr;gap:14px 12px}.reel{gap:8px}.reel:nth-child(even){margin-top:0}.reel .frame{aspect-ratio:9/14;border-radius:14px;box-shadow:0 18px 30px -18px rgba(0,0,0,.7)}.reel:nth-child(5){grid-column:1/-1}.reel:nth-child(5) .frame{aspect-ratio:4/3}.reel figcaption{font-size:15.5px}.reel figcaption small{font-size:10.5px;letter-spacing:.12em}}
 .gift .intro .giftvid{position:relative;justify-self:center;width:min(275px,100%)}
 .gift .intro .giftvid::before{content:"";position:absolute;inset:-18% -30%;background:radial-gradient(closest-side,rgba(226,175,185,.22),transparent 70%);z-index:0}
 .gift .intro .giftvid .vf{position:relative;z-index:1;border-radius:18px;overflow:hidden;aspect-ratio:560/1142;max-height:560px;margin-inline:auto;box-shadow:0 30px 60px -28px rgba(0,0,0,.75),0 0 0 1px rgba(247,237,229,.08)}
@@ -562,7 +568,7 @@ footer .copy{grid-column:1/-1;font-size:13px;color:#D9C6BA;border-top:1px solid 
     <div class="packs-h"><p class="eyebrow" data-t="gift.packs"></p></div>
     <div class="packs">
       <figure class="w"><img src="img/p1559.webp" width="1400" height="1050" alt="" loading="lazy" data-tl="gift.p1"></figure>
-      <figure><img src="img/p1558.webp" width="1050" height="1400" alt="" loading="lazy" data-tl="gift.p2"></figure>
+      <figure class="t12"><img src="img/p1558.webp" width="1050" height="1400" alt="" loading="lazy" data-tl="gift.p2"></figure>
       <figure><img src="img/p1548.webp" width="1050" height="1400" alt="" loading="lazy" data-tl="gift.p3"></figure>
     </div>
   </div>
@@ -1058,7 +1064,7 @@ function boxTimeline(scene, opts={}){
         rv=scene.querySelector(".rb-v"), rh=scene.querySelector(".rb-h"), bow=scene.querySelector(".bow"), glint=scene.querySelector(".glint");
   const tl=gsap.timeline(opts);
   tl.fromTo(imgs,{y:-260,opacity:0,rotate:()=>gsap.utils.random(-25,25)},{y:0,opacity:1,rotate:0,duration:.7,stagger:.12,ease:"bounce.out"})
-    .fromTo(lid,{yPercent:-160,opacity:0},{yPercent:0,opacity:1,duration:.8,ease:"power3.inOut"},"+=.15")
+    .fromTo(lid,{yPercent:-160,opacity:0},{yPercent:0,opacity:1,duration:1.15,ease:"power2.inOut"},"+=.2")
     .fromTo(rv,{scaleY:0},{scaleY:1,duration:.45,ease:"power2.out"})
     .fromTo(rh,{scaleX:0},{scaleX:1,duration:.45,ease:"power2.out"},"<.1");
   if(bow) tl.fromTo(bow,{scale:0,rotate:-30},{scale:1,rotate:0,duration:.6,ease:"back.out(2.5)"});
@@ -1184,13 +1190,8 @@ if(reduce){ vids.forEach(v=>v.removeAttribute("autoplay")); }
 else if("IntersectionObserver" in window){
   const io=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target; if(e.isIntersecting){ if(v.preload==="none") v.preload="auto"; const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } else v.pause(); }),{rootMargin:"120px 0px",threshold:.15});
   const reelsRow=document.querySelector(".reels"), narrow=matchMedia("(max-width:860px)");
-  vids.forEach(v=>{ if(narrow.matches && reelsRow.contains(v)) return; io.observe(v); });
-  if(narrow.matches){
-    const rv=[...reelsRow.querySelectorAll("video")];
-    const io2=new IntersectionObserver(es=>es.forEach(e=>{ const v=e.target; if(e.isIntersecting && e.intersectionRatio>=.6){ if(v.preload==="none") v.preload="auto"; const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } else v.pause(); }),{root:reelsRow,threshold:[0,.6]});
-    const io3=new IntersectionObserver(es=>{ if(!es[0].isIntersecting) rv.forEach(v=>v.pause()); else rv.forEach(v=>{ io2.unobserve(v); io2.observe(v); }); },{threshold:.2});
-    rv.forEach(v=>io2.observe(v)); io3.observe(reelsRow);
-  }
+  if(narrow.matches) reelsRow.querySelectorAll("video").forEach(v=>{ v.src=v.getAttribute("src").replace("vid/","vid/m/"); if(v.src.includes("box12")) v.poster="vid/m/box12.webp"; });
+  vids.forEach(v=>io.observe(v));
 }
 renderStatic(); renderFlavours(); makeBits(); renderBuilder(); renderReady(); updateCart();
 /* ---- зима: гілочки ялини і сніг ---- */
@@ -1213,7 +1214,19 @@ function baubleSVG(cls,len,col){
   return `<svg class="bauble ${cls}" viewBox="0 0 26 ${len+30}" aria-hidden="true"><defs><radialGradient id="bb${cls}" cx=".35" cy=".35" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="${col[0]}"/><stop offset="1" stop-color="${col[1]}"/></radialGradient></defs>
     <path d="M13 0V${len}" stroke="#B0883F" stroke-width="1"/><rect x="10" y="${len}" width="6" height="4" rx="1" fill="#C9A45A"/><circle cx="13" cy="${len+15}" r="11" fill="url(#bb${cls})"/></svg>`;
 }
+function treeSVG(){
+  const tier=(y,w,h,c)=>`<path d="M50 ${y} L${50+w} ${y+h} Q50 ${y+h-7} ${50-w} ${y+h}Z" fill="${c}"/>`;
+  return `<svg class="xtree" viewBox="0 0 100 140" aria-hidden="true">
+    <rect x="45" y="118" width="10" height="14" rx="2" fill="#6B4A33"/>
+    ${tier(62,40,60,"#2A4334")}${tier(62,34,52,"#355A43")}${tier(38,31,48,"#2F4D3A")}${tier(38,26,41,"#3E6B4E")}${tier(16,22,38,"#355A43")}${tier(16,17,32,"#4C7A5C")}
+    <path d="M30 70 Q50 80 72 66 M24 100 Q52 112 82 96" stroke="#D9B86C" stroke-width="1.6" fill="none" opacity=".85"/>
+    <g fill="#9E2F4D"><circle cx="38" cy="86" r="3.6"/><circle cx="66" cy="108" r="3.6"/><circle cx="58" cy="52" r="3"/></g>
+    <g fill="#E3C47C"><circle cx="62" cy="80" r="3.2"/><circle cx="34" cy="110" r="3.4"/><circle cx="44" cy="50" r="2.6"/></g>
+    <path class="star" d="M50 2l3.2 6.6 7.2 1-5.2 5 1.3 7.2L50 18.4l-6.5 3.4 1.3-7.2-5.2-5 7.2-1z" fill="#F3DC9C" stroke="#B0883F" stroke-width=".8"/>
+  </svg>`;
+}
 function winter(){
+  const t12=document.querySelector(".packs .t12"); if(t12) t12.insertAdjacentHTML("beforeend",treeSVG());
   const tray=document.querySelector(".tray");
   if(tray) tray.insertAdjacentHTML("beforeend",sprigSVG("c")+baubleSVG("b1",34,["#E3C47C","#8C6A2F"])+baubleSVG("b2",22,["#C24A6A","#6E1F36"]));
   const coh=document.getElementById("co-h");
@@ -1227,15 +1240,20 @@ function winter(){
   size(); addEventListener("resize",size);
   const N=innerWidth<700?20:36;
   const F=Array.from({length:N},()=>({x:Math.random()*W,y:Math.random()*H,r:1.6+Math.random()*2.8,v:.25+Math.random()*.55,ph:Math.random()*6.28,o:.7+Math.random()*.3}));
+  const sprite=star=>{ const S=64, o=document.createElement("canvas"); o.width=o.height=S; const g=o.getContext("2d"), m=S/2, R=star?20:16;
+    g.shadowColor="rgba(110,70,60,.55)"; g.shadowBlur=6;
+    if(star){ g.strokeStyle="#fff"; g.lineWidth=4.5; g.lineCap="round"; g.beginPath(); for(let k=0;k<3;k++){ const a=k*Math.PI/3+.3; g.moveTo(m-Math.cos(a)*R,m-Math.sin(a)*R); g.lineTo(m+Math.cos(a)*R,m+Math.sin(a)*R); } g.stroke(); }
+    else { g.fillStyle="#fff"; g.strokeStyle="rgba(150,115,105,.5)"; g.lineWidth=2.2; g.beginPath(); g.arc(m,m,R,0,6.283); g.fill(); g.stroke(); }
+    return o; };
+  const SPR={dot:sprite(false),star:sprite(true)};
   let last=0;
   (function tick(ts){
     requestAnimationFrame(tick); if(document.hidden || ts-last<30) return; last=ts;
     x.clearRect(0,0,W,H);
     for(const f of F){
       f.y+=f.v; f.ph+=.012; f.x+=Math.sin(f.ph)*.35; if(f.y>H+6){ f.y=-6; f.x=Math.random()*W; }
-      x.globalAlpha=f.o; x.shadowColor="rgba(110,70,60,.55)"; x.shadowBlur=5;
-      if(f.r>3.2){ x.strokeStyle="#fff"; x.lineWidth=1.5; x.beginPath(); for(let k=0;k<3;k++){ const a=k*Math.PI/3+f.ph*.3; x.moveTo(f.x-Math.cos(a)*f.r*1.6,f.y-Math.sin(a)*f.r*1.6); x.lineTo(f.x+Math.cos(a)*f.r*1.6,f.y+Math.sin(a)*f.r*1.6); } x.stroke(); }
-      else { x.fillStyle="#fff"; x.strokeStyle="rgba(150,115,105,.45)"; x.lineWidth=.8; x.beginPath(); x.arc(f.x,f.y,f.r,0,6.283); x.fill(); x.stroke(); }
+      const sp=f.r>3.2?SPR.star:SPR.dot, d=(f.r>3.2?f.r*1.6:f.r)*2+12;
+      x.globalAlpha=f.o; x.drawImage(sp,f.x-d/2,f.y-d/2,d,d);
     }
   })(0);
 }
@@ -1310,7 +1328,9 @@ bindFlavourMotion();
 
 // коробка: прокрутка складає її
 const scene=document.getElementById("scene");
-boxTl=boxTimeline(scene,{scrollTrigger:{trigger:scene,start:"top 80%",end:"center 55%",scrub:.6}});
+boxTl=matchMedia("(max-width:860px)").matches
+  ? boxTimeline(scene,{scrollTrigger:{trigger:scene,start:"top 82%",toggleActions:"play none none none"}})
+  : boxTimeline(scene,{scrollTrigger:{trigger:scene,start:"top 88%",end:"center 40%",scrub:1}});
 
 // магнітні кнопки і нахил карток
 if(matchMedia("(hover:hover)").matches){
