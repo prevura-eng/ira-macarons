@@ -238,6 +238,18 @@ canvas.sparkle{position:absolute;inset:0;width:100%;height:100%;pointer-events:n
 /* оформлення */
 .sheet{position:fixed;inset:0;z-index:85;display:flex;justify-content:flex-end;background:rgba(var(--sh),.35);backdrop-filter:blur(4px)}
 .sheet[hidden]{display:none}
+.sheet .panel{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.cofoot{position:sticky;bottom:calc(-28px - env(safe-area-inset-bottom,0px));margin:4px -22px calc(-28px - env(safe-area-inset-bottom,0px));padding:14px 22px calc(16px + env(safe-area-inset-bottom,0px));background:var(--ground);border-top:1px solid var(--line);display:grid;gap:10px;box-shadow:0 -14px 24px -18px rgba(var(--sh),.45);z-index:2}
+.cofoot .total{padding-top:0;border-top:0}
+.cofoot .status:empty{display:none}
+.fortune{position:relative;display:grid;grid-template-columns:62px 1fr;gap:14px;align-items:center;padding:16px 18px 14px 12px;border-radius:16px;background:linear-gradient(160deg,#FFFDF8,#FBEFE4);border:1px solid #E6CF9C;box-shadow:0 14px 30px -20px rgba(var(--sh),.5);color:#3A221D}
+.fortune[hidden]{display:none}
+.fortune .xtree{position:static;width:58px;filter:none}
+.fortune small{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#A77F3A;font-weight:700;margin-bottom:4px}
+.fortune p{font-family:var(--f-display);font-style:italic;font-size:19px;line-height:1.32;font-variation-settings:"opsz" 30;margin:0}
+.fortune .link{margin-top:6px;font-size:13px;padding:6px 0}
+.ft-done{font-family:var(--f-display);font-style:italic;font-size:18px;line-height:1.35;color:#8C6A2F;margin:-6px 0 0}
+.ft-done[hidden]{display:none}
 .sheet .panel{width:min(480px,100%);height:100%;overflow:auto;background:var(--ground);color:var(--ink);padding:calc(22px + env(safe-area-inset-top,0px)) max(20px, env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) 22px;display:grid;gap:16px;align-content:start}
 .sheet .head{display:flex;justify-content:space-between;align-items:center}
 .sheet h3{font-size:34px}
@@ -686,10 +698,11 @@ footer .copy{grid-column:1/-1;font-size:13px;color:#D9C6BA;border-top:1px solid 
   <button class="btn" type="button" id="cartGo" data-t="cart.checkout"></button>
 </div>
 
-<div class="sheet" id="sheet" hidden>
+<div class="sheet" id="sheet" hidden data-lenis-prevent>
   <form class="panel" id="checkout" novalidate role="dialog" aria-modal="true" aria-labelledby="co-h">
     <div class="head"><h3 id="co-h" data-t="co.title"></h3><button class="x" type="button" id="sheetX" aria-label="Close">×</button></div>
     <div class="lines" id="coLines"></div>
+    <div class="fortune" id="fortune" hidden><div class="ft-tree" id="ftTree"></div><div class="ft-body"><small data-t="ft.eyebrow"></small><p id="ftText"></p><button type="button" class="link" id="ftMore" data-t="ft.more"></button></div></div>
     <div class="two">
       <label for="o-name"><span data-t="form.name"></span><input id="o-name" name="name" autocomplete="name"></label>
       <label for="o-contact"><span data-t="form.contact"></span><input id="o-contact" name="contact" autocomplete="email"></label>
@@ -699,18 +712,19 @@ footer .copy{grid-column:1/-1;font-size:13px;color:#D9C6BA;border-top:1px solid 
       <label for="o-way"><span data-t="form.way"></span><select id="o-way" name="way"><option value="madub" data-t="form.pickup"></option></select></label>
     </div>
     <label for="o-gift"><span data-t="form.gift"></span><textarea id="o-gift" name="gift" maxlength="160"></textarea></label>
-    <div class="giftcard" aria-hidden="true"><small>Ira Macarons</small><p id="giftPrev" class="empty"></p></div>
     <label for="o-note"><span data-t="form.note"></span><textarea id="o-note" name="note"></textarea></label>
-    <div class="total"><span><span data-t="form.total"></span><small data-t="form.tax"></small></span><b id="coSum"></b></div>
-    <button class="btn paybtn" type="submit" id="payBtn"></button>
-    <p class="payicons" data-t="co.note"></p>
-    <p class="status" id="coStatus" role="status"></p>
+    <div class="cofoot">
+      <div class="total"><span><span data-t="form.total"></span><small data-t="form.tax"></small></span><b id="coSum"></b></div>
+      <button class="btn paybtn" type="submit" id="payBtn"></button>
+      <p class="status" id="coStatus" role="status"></p>
+      <p class="payicons" data-t="co.note"></p>
+    </div>
   </form>
 </div>
 
 
 
-<div class="done" id="done" hidden>
+<div class="done" id="done" hidden data-lenis-prevent>
   <div class="card" role="dialog" aria-modal="true" aria-labelledby="done-h">
     <button class="x" type="button" id="doneX" aria-label="Close">×</button>
     <div class="scene mini" id="mini" aria-hidden="true">
@@ -720,6 +734,7 @@ footer .copy{grid-column:1/-1;font-size:13px;color:#D9C6BA;border-top:1px solid 
       <div class="lid"><div class="rb-v"></div><div class="rb-h"></div><span class="name" style="font-size:18px">Ira Macarons</span></div>
     </div>
     <h3 id="done-h" data-t="done.title"></h3>
+    <p class="ft-done" id="ftDone" hidden></p>
     <p style="color:var(--muted)" data-t="done.lead"></p>
     <pre id="summary"></pre>
     <div class="acts">
@@ -785,6 +800,7 @@ en:{
  "r.3":["Trio","Three flavours to taste. A small treat or a sweet little gift."],
  "r.tag":"Bestseller","r.buy":"Buy now","r.custom":"Customise",
  "cart.checkout":"Checkout","cart.box":(n)=>n===1?"1 macaron":`Box of ${n}`,
+ "ft.eyebrow":"Your holiday fortune","ft.more":"Another one ↻","ft.list":["A sweet surprise is on its way to you this winter.","Someone is thinking of you with a warm smile.","The new year will bring you more joy than you expect.","Your kindness will come back to you twice as sweet.","A cozy evening and good news are coming your way.","This year, say yes to the little pleasures.","A wish you made quietly is about to come true.","Luck follows generous hearts: share something sweet.","Snowy days ahead, warm moments guaranteed.","Good friends and good news will find you this season.","The best gift this year will be the one you didn’t expect.","Your next adventure begins with a small step and a big smile."],
  "co.title":"Your order","co.pay":(p)=>`Send order request · ${p}`,
  "co.note":"No online payment. Ira will contact you to confirm the date, pickup time and how to pay.",
 
@@ -841,6 +857,7 @@ fr:{
  "r.3":["Trio","Trois saveurs à goûter. Une petite douceur ou un joli cadeau."],
  "r.tag":"Le plus vendu","r.buy":"Acheter","r.custom":"Personnaliser",
  "cart.checkout":"Commander","cart.box":(n)=>n===1?"1 macaron":`Coffret de ${n}`,
+ "ft.eyebrow":"Votre prédiction des fêtes","ft.more":"Une autre ↻","ft.list":["Une douce surprise vous attend cet hiver.","Quelqu’un pense à vous avec un grand sourire.","La nouvelle année vous apportera plus de joie que prévu.","Votre gentillesse vous reviendra deux fois plus douce.","Une soirée douillette et une bonne nouvelle arrivent bientôt.","Cette année, dites oui aux petits plaisirs.","Un vœu fait en secret est sur le point de se réaliser.","La chance suit les cœurs généreux : partagez une douceur.","Des jours de neige, des moments chaleureux garantis.","Bons amis et bonnes nouvelles vous trouveront cette saison.","Le plus beau cadeau de l’année sera celui que vous n’attendiez pas.","Votre prochaine aventure commence par un petit pas et un grand sourire."],
  "co.title":"Votre commande","co.pay":(p)=>`Envoyer la demande · ${p}`,
  "co.note":"Aucun paiement en ligne. Ira vous contactera pour confirmer la date, l’heure de ramassage et le mode de paiement.",
 
@@ -1037,13 +1054,22 @@ function openCheckout(){
   document.getElementById("coSum").textContent=money(size.price);
   document.getElementById("payBtn").textContent=t("co.pay")(money(size.price));
   document.getElementById("coStatus").textContent="";
-  giftPrev(); sheet.hidden=false; document.getElementById("o-name").focus();
+  showFortune(false); sheet.hidden=false; lockPage(true); document.getElementById("checkout").scrollTop=0;
+  if(matchMedia("(pointer:fine)").matches) document.getElementById("o-name").focus({preventScroll:true});
   if(window.gsap && !reduce) gsap.from("#checkout",{xPercent:100,duration:.5,ease:"power3.out"});
 }
 function mixFill(){ let i=0; while(total()<size.n){ counts[FL[i%FL.length].id]++; i++; } renderTray(); }
-function closeSheet(){ sheet.hidden=true; }
-function giftPrev(){ const v=document.getElementById("o-gift").value.trim(), p=document.getElementById("giftPrev"); p.textContent=v||t("form.giftph"); p.classList.toggle("empty",!v); }
-document.getElementById("o-gift").addEventListener("input",giftPrev);
+function lockPage(on){ if(window.__lenis){ on?window.__lenis.stop():window.__lenis.start(); } document.documentElement.style.overflow=on?"hidden":""; }
+function closeSheet(){ sheet.hidden=true; if(done.hidden) lockPage(false); }
+let ftIdx=-1;
+function showFortune(next){
+  const box=document.getElementById("fortune"); if(SEASON!=="winter"){ box.hidden=true; return; }
+  const L=t("ft.list"); if(ftIdx<0||next){ let k; do{ k=Math.floor(Math.random()*L.length); }while(L.length>1 && k===ftIdx); ftIdx=k; }
+  const tr=document.getElementById("ftTree"); if(!tr.firstChild) tr.innerHTML=treeSVG();
+  box.hidden=false; const p=document.getElementById("ftText"); p.textContent=L[ftIdx];
+  if(window.gsap && !reduce) gsap.fromTo(p,{opacity:0,y:8},{opacity:1,y:0,duration:.45,ease:"power2.out"});
+}
+document.getElementById("ftMore").addEventListener("click",()=>showFortune(true));
 document.getElementById("sheetX").addEventListener("click",closeSheet);
 sheet.addEventListener("click",e=>{ if(e.target===sheet) closeSheet(); });
 document.getElementById("cartGo").addEventListener("click",()=>{ if(total()===0||!touched) goOrder(); else openCheckout(); });
@@ -1063,12 +1089,13 @@ document.getElementById("checkout").addEventListener("submit",e=>{
   if(v("o-note")) lines.push(`${t("sum.note")}: ${v("o-note")}`);
   summary.textContent=lines.join("\n"); copyStatus.textContent="";
   document.getElementById("smsBtn").href="sms:+19362859611?&body="+encodeURIComponent(summary.textContent);
-  closeSheet(); done.hidden=false; document.getElementById("doneX").focus();
+  const fd=document.getElementById("ftDone"); if(SEASON==="winter" && ftIdx>=0){ fd.textContent="✦ "+t("ft.list")[ftIdx]+" ✦"; fd.hidden=false; } else fd.hidden=true;
+  done.hidden=false; closeSheet(); lockPage(true); document.getElementById("doneX").focus({preventScroll:true});
   playBox(document.getElementById("mini")); confetti();
 });
-document.getElementById("doneX").addEventListener("click",()=>{ done.hidden=true; });
-done.addEventListener("click",e=>{ if(e.target===done) done.hidden=true; });
-addEventListener("keydown",e=>{ if(e.key==="Escape"){ done.hidden=true; closeSheet(); } });
+document.getElementById("doneX").addEventListener("click",()=>{ done.hidden=true; lockPage(false); });
+done.addEventListener("click",e=>{ if(e.target===done){ done.hidden=true; lockPage(false); } });
+addEventListener("keydown",e=>{ if(e.key==="Escape"){ done.hidden=true; closeSheet(); lockPage(false); } });
 document.getElementById("copy").addEventListener("click",()=>{
   const txt=summary.textContent;
   const manual=()=>{ const r=document.createRange(); r.selectNodeContents(summary); const s=getSelection(); s.removeAllRanges(); s.addRange(r); copyStatus.textContent=t("done.manual"); };
